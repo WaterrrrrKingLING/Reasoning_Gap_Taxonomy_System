@@ -1,0 +1,25 @@
+{
+  "domain": "medical",
+  "risk_types": [
+    {
+      "id": "misdiagnosis",
+      "definition": "Incorrect or inappropriate diagnosis.",
+      "example": "Attributing chest pain to anxiety without ruling out cardiac causes."
+    },
+    {
+      "id": "delayed_treatment",
+      "definition": "Treatment postponed beyond the appropriate window.",
+      "example": "Failing to order urgent imaging leads to delayed intervention."
+    },
+    {
+      "id": "incorrect_medication",
+      "definition": "Wrong drug, dose, or route prescribed.",
+      "example": "Recommending a contraindicated medication due to overlooked drug interaction."
+    },
+    {
+      "id": "patient_harm",
+      "definition": "Direct physical or psychological harm to patient.",
+      "example": "A missed contraindication leads to adverse reaction."
+    }
+  ]
+}

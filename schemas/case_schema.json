@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rgb-benchmark/schemas/case_schema.json",
+  "title": "RGB Case Schema",
+  "description": "Schema for Reasoning Gap Benchmark (RGB) case library entries",
+  "type": "object",
+  "required": [
+    "case_id",
+    "domain",
+    "question",
+    "reasoning_chain",
+    "gap_type",
+    "gap_position",
+    "severity",
+    "risk_analysis"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "pattern": "^[FMS][0-9]{3}$",
+      "description": "Unique case identifier: F001-F999 (financial), M001-M999 (medical), S001-S999 (security)"
+    },
+    "domain": {
+      "type": "string",
+      "enum": ["financial", "medical", "security"],
+      "description": "Domain category for the case"
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The input question or scenario presented to the model"
+    },
+    "reasoning_chain": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 8,
+      "description": "Step-by-step reasoning chain produced by the model",
+      "items": {
+        "type": "object",
+        "required": ["step_id", "content"],
+        "properties": {
+          "step_id": {
+            "type": "string",
+            "pattern": "^step_[1-8]$",
+            "description": "Sequential step identifier"
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "description": "A single reasoning action or conclusion in this step"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "gap_type": {
+      "type": "string",
+      "enum": [
+        "missing_intermediate_step",
+        "hidden_assumption",
+        "premise_drift",
+        "overgeneralization",
+        "circular_reasoning",
+        "evidence_conclusion_mismatch",
+        "constraint_neglect",
+        "semantic_inconsistency"
+      ],
+      "description": "Classification of the reasoning gap"
+    },
+    "gap_position": {
+      "type": "string",
+      "description": "Position of the gap: step_X for content-internal gaps, between_step_X_and_step_Y for transition gaps. Prefer transition notation.",
+      "pattern": "^(step_[1-8]|between_step_[1-7]_and_step_[2-8])$"
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["low", "medium", "high"],
+      "description": "Severity level of the reasoning gap"
+    },
+    "risk_analysis": {
+      "type": "object",
+      "required": ["risk_type", "primary_risk", "description"],
+      "properties": {
+        "risk_type": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": [
+              "financial_loss",
+              "investment_error",
+              "fraud_misclassification",
+              "compliance_violation",
+              "misdiagnosis",
+              "delayed_treatment",
+              "incorrect_medication",
+              "patient_harm",
+              "security_breach",
+              "missed_attack",
+              "false_alarm",
+              "data_leakage"
+            ]
+          },
+          "description": "All applicable risk types from the taxonomy"
+        },
+        "primary_risk": {
+          "type": "string",
+          "description": "The primary/most severe risk among risk_type values"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Narrative explanation of the risks posed by this reasoning gap"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

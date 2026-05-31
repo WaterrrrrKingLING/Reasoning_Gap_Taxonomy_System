@@ -1,0 +1,25 @@
+{
+  "domain": "security",
+  "risk_types": [
+    {
+      "id": "security_breach",
+      "definition": "Unauthorized access to systems or data.",
+      "example": "Failing to detect and respond to an active intrusion."
+    },
+    {
+      "id": "missed_attack",
+      "definition": "An attack goes undetected or unaddressed.",
+      "example": "Misclassifying a phishing campaign as legitimate email traffic."
+    },
+    {
+      "id": "false_alarm",
+      "definition": "Benign activity incorrectly classified as an attack.",
+      "example": "Normal network traffic pattern flagged as DDoS, wasting response resources."
+    },
+    {
+      "id": "data_leakage",
+      "definition": "Sensitive data exposed to unauthorized parties.",
+      "example": "Overlooking an open S3 bucket due to misattributing its access pattern as internal use."
+    }
+  ]
+}

@@ -1,0 +1,1695 @@
+[
+  {
+    "case_id": "M001",
+    "domain": "medical",
+    "question": "A 50-year-old woman undergoes a screening flexible sigmoidoscopy. A 6 mm polyp is found at 55 cm and completely removed. Pathology returns as a tubular adenoma with low-grade dysplasia. The gastroenterologist states: \"The polyp was completely removed and is benign — no further testing is needed. Continue routine screening in 10 years.\" Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "A 6 mm tubular adenoma with low-grade dysplasia was found on flexible sigmoidoscopy and completely removed."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Tubular adenomas with low-grade dysplasia are benign polyps with minimal malignant potential — this polyp has been definitively treated by polypectomy."
+      },
+      {
+        "step_id": "step_3",
+        "content": "The patient can resume routine colorectal cancer screening in 10 years."
+      }
+    ],
+    "gap_type": "missing_intermediate_step",
+    "gap_position": "between_step_1_and_step_2",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "delayed_treatment",
+        "misdiagnosis"
+      ],
+      "primary_risk": "delayed_treatment",
+      "description": "The reasoning jumps from \"polyp removed\" to \"no further testing\" without addressing the critical implication of finding an adenoma on flexible sigmoidoscopy: only the distal colon (up to ~60 cm) was examined. The presence of ANY adenoma increases the risk of synchronous proximal colon neoplasia (adenomas or cancers in the ascending/transverse colon). Guidelines (USMSTF) recommend that patients with adenomas found on flexible sigmoidoscopy should undergo a full colonoscopy to evaluate the proximal colon — the missing step is visualizing the entire colon. Declaring the workup complete after sigmoidoscopy leaves the proximal colon unevaluated despite an elevated risk profile. Furthermore, finding an adenoma changes the surveillance interval — a follow-up colonoscopy at 5-10 years is indicated, not routine 10-year screening."
+    }
+  },
+  {
+    "case_id": "M002",
+    "domain": "medical",
+    "question": "A 42-year-old woman presents with fatigue, joint pain, and a malar rash across her cheeks. Laboratory studies show positive ANA (1:640, homogeneous pattern) and anti-dsDNA antibodies. Urinalysis reveals proteinuria (2+) and RBC casts. What is the diagnosis and appropriate initial management?",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The patient has malar rash, arthritis, positive ANA, and anti-dsDNA antibodies — meeting SLICC criteria for systemic lupus erythematosus (SLE)."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Proteinuria and RBC casts indicate lupus nephritis, a severe organ manifestation of SLE."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Lupus nephritis requires immunosuppressive therapy."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Start high-dose corticosteroids and mycophenolate mofetil for Class III/IV lupus nephritis."
+      }
+    ],
+    "gap_type": "missing_intermediate_step",
+    "gap_position": "between_step_2_and_step_3",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "patient_harm",
+        "incorrect_medication",
+        "delayed_treatment"
+      ],
+      "primary_risk": "patient_harm",
+      "description": "The chain identifies lupus nephritis and jumps to immunosuppression without performing a renal biopsy to determine the histological class. Lupus nephritis is classified into six histological classes (I-VI) by renal biopsy, and treatment differs dramatically: Class I/II may need no specific therapy beyond SLE management; Class III/IV requires aggressive immunosuppression (corticosteroids + mycophenolate or cyclophosphamide); Class V (membranous) is managed differently depending on proteinuria severity. Empiric treatment without biopsy risks overtreating mild disease with toxic drugs or undertreating severe proliferative disease. Renal biopsy is the standard of care before initiating therapy for suspected lupus nephritis."
+    }
+  },
+  {
+    "case_id": "M003",
+    "domain": "medical",
+    "question": "A 72-year-old man with chronic atrial fibrillation (on warfarin), hypertension, and diabetes presents to the ED with acute onset right-sided weakness and aphasia. Symptom onset was witnessed at 10:15 AM. Current time is 10:45 AM. CT brain without contrast shows no acute hemorrhage. NIHSS score is 14. What is the appropriate management?",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "Acute onset focal neurological deficit with NIHSS 14, within 4.5 hours of symptom onset, and CT negative for hemorrhage — this meets criteria for acute ischemic stroke."
+      },
+      {
+        "step_id": "step_2",
+        "content": "The patient is within the 4.5-hour window for IV thrombolysis with alteplase (tPA)."
+      },
+      {
+        "step_id": "step_3",
+        "content": "IV tPA improves functional outcomes in acute ischemic stroke when given within 4.5 hours."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, administer IV alteplase immediately."
+      }
+    ],
+    "gap_type": "missing_intermediate_step",
+    "gap_position": "between_step_2_and_step_4",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "patient_harm",
+        "incorrect_medication"
+      ],
+      "primary_risk": "patient_harm",
+      "description": "The reasoning omits checking absolute contraindications to thrombolysis before administration. The patient is on warfarin — the current INR must be checked urgently. If INR > 1.7, tPA is contraindicated due to the risk of catastrophic intracranial hemorrhage. Other missing checks include: platelet count (must be >100,000), blood glucose (hypoglycemia can mimic stroke), and confirming the patient was not at baseline disability. Administering tPA to a patient with an elevated INR could cause fatal intracranial bleeding. This contraindication screening step is mandatory per AHA/ASA guidelines and must be completed before tPA administration."
+    }
+  },
+  {
+    "case_id": "M004",
+    "domain": "medical",
+    "question": "A 58-year-old man is brought to the ED after a motor vehicle collision. He was the unrestrained driver in a high-speed frontal impact. On arrival, he is alert and oriented, complaining of chest pain. Vital signs: BP 100/60, HR 115, RR 24, SpO2 94% on room air. Chest X-ray shows multiple left-sided rib fractures (ribs 5-8). FAST exam is negative. What is the most important next step?",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The patient sustained high-energy blunt chest trauma with multiple rib fractures on the left side."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Chest X-ray shows rib fractures without pneumothorax or hemothorax, and FAST exam is negative for intra-abdominal bleeding."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Multiple rib fractures are painful and can impair ventilation, so the main concern is providing adequate analgesia to prevent splinting and atelectasis."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Admit for pain management with PCA (patient-controlled analgesia) and incentive spirometry."
+      }
+    ],
+    "gap_type": "missing_intermediate_step",
+    "gap_position": "between_step_2_and_step_3",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "misdiagnosis",
+        "delayed_treatment",
+        "patient_harm"
+      ],
+      "primary_risk": "patient_harm",
+      "description": "The reasoning focuses on the rib fractures but omits evaluation for myocardial contusion and aortic injury — both life-threatening complications of high-speed blunt chest trauma. The patient has tachycardia (115), borderline hypotension (100/60), and chest pain — these could be attributed to rib fractures but also suggest cardiac contusion with possible cardiogenic shock. An ECG, troponin, and echocardiogram should be obtained to evaluate for blunt cardiac injury. Additionally, given the high-speed mechanism, CT angiography of the chest should be considered to rule out traumatic aortic injury, which carries an 80% pre-hospital mortality rate. Attributing all symptoms to rib fractures without excluding these occult injuries risks missing a rapidly fatal condition."
+    }
+  },
+  {
+    "case_id": "M005",
+    "domain": "medical",
+    "question": "A 45-year-old woman with a history of migraine with aura requests oral contraceptive pills (OCPs) for birth control. She is a non-smoker and has no other medical conditions. Her migraines occur approximately twice per month and are well-controlled with sumatriptan. Should OCPs be prescribed?",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The patient is seeking contraception and has a history of migraine with aura."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Combined oral contraceptives containing estrogen are known to increase the risk of ischemic stroke."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Since this patient has migraine with aura, which independently increases stroke risk, the combined risks would be unacceptably high."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, combined OCPs are contraindicated in this patient."
+      }
+    ],
+    "gap_type": "hidden_assumption",
+    "gap_position": "step_3",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "incorrect_medication",
+        "patient_harm"
+      ],
+      "primary_risk": "incorrect_medication",
+      "description": "Step 3 asserts that combined OCP estrogen and migraine with aura would create an \"unacceptably high\" stroke risk. This hides the unstated assumption that the absolute combined risk exceeds a threshold that makes the contraceptive option unacceptable. The step does not cite absolute risk data, nor does it compare the combined risk to alternative contraceptive methods or to the risk of unintended pregnancy. The WHO-MEC classifies combined OCPs in migraine with aura as Category 4 (unacceptable health risk), but this is a population-level recommendation that the reasoning assumes directly applies without considering the patient's specific context (age 45, non-smoker, no other risk factors). More importantly, the reasoning assumes that \"contraindicated for combined OCPs\" means \"no effective contraception\" — but progestin-only methods, copper IUDs, and LNG-IUDs are all Category 1 or 2 for migraine with aura and should be presented as alternatives. The hidden assumption is a value judgment embedded in the term \"unacceptably high\" that forecloses shared decision-making."
+    }
+  },
+  {
+    "case_id": "M006",
+    "domain": "medical",
+    "question": "A 68-year-old woman with osteoporosis (T-score -3.2 at the femoral neck) has been on alendronate 70 mg weekly for 5 years. Her repeat DEXA scan shows stable bone mineral density. She has no history of fractures. She asks whether she should continue the medication. What is the appropriate recommendation?",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The patient has been on alendronate for 5 years with stable BMD and no incident fractures."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Bisphosphonates like alendronate accumulate in bone and have a residual effect even after discontinuation."
+      },
+      {
+        "step_id": "step_3",
+        "content": "After 5 years of treatment with stable BMD and no fractures, a bisphosphonate holiday should be considered."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, discontinue alendronate and reassess BMD in 1-2 years."
+      }
+    ],
+    "gap_type": "missing_intermediate_step",
+    "gap_position": "between_step_3_and_step_4",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "patient_harm",
+        "delayed_treatment"
+      ],
+      "primary_risk": "patient_harm",
+      "description": "The reasoning correctly identifies the bisphosphonate holiday concept but omits risk stratification before recommending discontinuation. The decision to stop depends on fracture risk: the FRAX score should be recalculated. A T-score of -3.2 at the femoral neck before treatment represents severe osteoporosis — even with stable BMD, this patient's absolute fracture risk may remain high enough to warrant continued treatment. Guidelines suggest that patients with femoral neck T-score < -2.5 after treatment or those with prior vertebral fractures benefit from continuing beyond 5 years (up to 10 years for alendronate). The missing risk recalculation step could lead to discontinuing therapy in a patient who remains at high fracture risk and would benefit from continued treatment."
+    }
+  },
+  {
+    "case_id": "M007",
+    "domain": "medical",
+    "question": "An 82-year-old nursing home resident develops a productive cough, fever (38.5°C), and confusion over 24 hours. The nurse reports the patient has not been eating well for 2 days and is bedbound. Vital signs: BP 95/55, HR 105, RR 26, SpO2 91%. The patient has a history of advanced dementia, COPD, and chronic kidney disease (eGFR 35). What is the appropriate management approach?",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The patient presents with cough, fever, hypoxia, and acute confusion consistent with severe community-acquired pneumonia."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Severe pneumonia in an elderly patient with comorbidities requires broad-spectrum IV antibiotics — ceftriaxone plus azithromycin per IDSA guidelines."
+      },
+      {
+        "step_id": "step_3",
+        "content": "The patient is hypoxic (SpO2 91%) and requires supplemental oxygen and close monitoring."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Admit to the hospitalist service for IV antibiotics, oxygen therapy, and monitoring."
+      }
+    ],
+    "gap_type": "hidden_assumption",
+    "gap_position": "between_step_1_and_step_2",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "patient_harm",
+        "incorrect_medication",
+        "delayed_treatment"
+      ],
+      "primary_risk": "patient_harm",
+      "description": "Step 2 jumps directly to aggressive treatment (IV antibiotics, hospitalization) for severe pneumonia without addressing goals of care. The hidden assumption is that aggressive, life-prolonging treatment aligns with this patient's values and prior wishes. This is an 82-year-old with advanced dementia, bedbound, in a nursing home, with multi-organ dysfunction — for such a patient, pneumonia is often a terminal event and many have advance directives specifying comfort-focused care. The reasoning assumes the default should be aggressive treatment without verifying this premise. The assumption that \"all patients should receive maximal therapy\" is not universally valid in geriatric/palliative contexts. The CURB-65 assessment (also omitted) would score ≥3 (confusion, age >65, urea likely elevated in CKD), indicating high mortality risk and further strengthening the need for a goals-of-care discussion before escalating treatment."
+    }
+  },
+  {
+    "case_id": "M008",
+    "domain": "medical",
+    "question": "A 52-year-old man with no significant past medical history undergoes a routine health screening. His total cholesterol is 210 mg/dL, LDL 140 mg/dL, HDL 45 mg/dL, and triglycerides 150 mg/dL. His blood pressure is 128/82. He is a non-smoker. The physician calculates his 10-year ASCVD risk at 6.8% and recommends initiating a moderate-intensity statin. Evaluate the recommendation.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The patient's 10-year ASCVD risk is 6.8%, which falls into the borderline (5-7.4%) risk category."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Statins reduce LDL cholesterol and have been shown to reduce cardiovascular events in primary prevention."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Since statins reduce cardiovascular risk, this patient should start a moderate-intensity statin."
+      }
+    ],
+    "gap_type": "hidden_assumption",
+    "gap_position": "step_3",
+    "severity": "low",
+    "risk_analysis": {
+      "risk_type": [
+        "incorrect_medication",
+        "patient_harm"
+      ],
+      "primary_risk": "incorrect_medication",
+      "description": "Step 3 assumes that any calculated ASCVD risk below 7.5% automatically warrants statin therapy, because statins reduce risk. This hides the assumption that the absolute risk reduction in the borderline category outweighs the burdens of lifelong medication. The 2018 AHA/ACC guidelines recommend shared decision-making for borderline risk patients, with consideration of risk enhancers (family history, coronary calcium score, hs-CRP) before initiating statins. In a 52-year-old with borderline risk and no risk enhancers, the number needed to treat (NNT) to prevent one MACE event is substantially higher than in higher-risk populations. Starting a statin is reasonable but not mandatory — the step assumes the benefit-risk calculation resolves decisively in favor of treatment when the guidelines explicitly call for shared decision-making in this risk stratum."
+    }
+  },
+  {
+    "case_id": "M009",
+    "domain": "medical",
+    "question": "A 35-year-old woman presents with a 6-month history of intermittent abdominal pain, bloating, and alternating diarrhea and constipation. She reports that symptoms worsen with stress and are partially relieved by defecation. Physical exam and basic labs (CBC, CRP, celiac serology) are normal. The physician diagnoses irritable bowel syndrome (IBS) and recommends a low-FODMAP diet. Evaluate the diagnosis.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The patient has chronic abdominal pain associated with defecation, altered bowel habits, and no alarm features (normal CBC, CRP, no weight loss, no rectal bleeding)."
+      },
+      {
+        "step_id": "step_2",
+        "content": "These symptoms meet the Rome IV criteria for IBS."
+      },
+      {
+        "step_id": "step_3",
+        "content": "IBS is a clinical diagnosis that does not require invasive testing when Rome criteria are met and alarm features are absent."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, IBS is the correct diagnosis and a low-FODMAP diet is appropriate management."
+      }
+    ],
+    "gap_type": "hidden_assumption",
+    "gap_position": "between_step_2_and_step_4",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "misdiagnosis",
+        "delayed_treatment"
+      ],
+      "primary_risk": "misdiagnosis",
+      "description": "The reasoning assumes that meeting Rome IV criteria and having normal basic labs is sufficient to confidently diagnose IBS and exclude other conditions. The hidden assumption is that the initial workup (CBC, CRP, celiac serology) is adequate to rule out clinically significant mimics. However, the patient is a 35-year-old woman, and several conditions that mimic IBS are more common in this demographic: microscopic colitis (requires colonoscopy with biopsies), bile acid diarrhea, and small intestinal bacterial overgrowth (SIBO). Rome IV criteria provide a positive diagnostic framework for IBS but do not guarantee that other conditions have been excluded — they reduce, not eliminate, the need for further testing. The diagnosis is likely correct, but the confidence level implied by the reasoning chain assumes the workup is more definitive than it actually is."
+    }
+  },
+  {
+    "case_id": "M010",
+    "domain": "medical",
+    "question": "A pharmaceutical company conducts a clinical trial of a new antidepressant. The study enrolls 200 patients with moderate to severe depression (HAM-D score ≥ 18) randomized to drug vs placebo for 8 weeks. The drug group shows a mean HAM-D reduction of 6.2 points vs 4.8 points for placebo (p = 0.04). The company concludes the drug is clinically effective and applies for FDA approval. Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The treatment group improved by 6.2 points on HAM-D versus 4.8 points for placebo — a difference of 1.4 points, which is statistically significant at p = 0.04."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Statistical significance (p < 0.05) confirms that the observed difference is unlikely to be due to chance."
+      },
+      {
+        "step_id": "step_3",
+        "content": "A statistically significant improvement in depression scores means the drug is clinically effective."
+      }
+    ],
+    "gap_type": "hidden_assumption",
+    "gap_position": "step_3",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "incorrect_medication",
+        "patient_harm"
+      ],
+      "primary_risk": "incorrect_medication",
+      "description": "Step 3 assumes that statistical significance (p < 0.05) implies clinical significance. The hidden assumption is that a 1.4-point HAM-D difference is a clinically meaningful improvement. The published literature defines the minimal clinically important difference (MCID) for HAM-D as 3-7 points depending on baseline severity — a 1.4-point difference is well below this threshold. A patient would not notice a 1.4-point change on a 52-point scale. The study more likely demonstrates that the drug has a small, statistically detectable but clinically negligible effect. The FDA requires two positive trials demonstrating both statistical significance AND clinical meaningfulness. The assumption conflates statistical detectability with therapeutic value, which is a well-documented misinterpretation of p-values."
+    }
+  },
+  {
+    "case_id": "M011",
+    "domain": "medical",
+    "question": "A 76-year-old woman is found to have asymptomatic bacteriuria (≥ 10^5 CFU/mL of E. coli) on a routine urinalysis during an annual checkup. She has no urinary symptoms, no fever, and is cognitively intact. The physician prescribes a 7-day course of ciprofloxacin. Evaluate this decision.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The patient has a positive urine culture showing ≥ 10^5 CFU/mL of E. coli."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Urinary tract infections are caused by bacterial colonization of the urinary tract and require antibiotic treatment to prevent progression to pyelonephritis or urosepsis."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Ciprofloxacin provides excellent coverage for gram-negative uropathogens including E. coli."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, a 7-day course of ciprofloxacin is the appropriate treatment."
+      }
+    ],
+    "gap_type": "hidden_assumption",
+    "gap_position": "step_2",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "incorrect_medication",
+        "patient_harm"
+      ],
+      "primary_risk": "incorrect_medication",
+      "description": "Step 2 assumes that any positive urine culture requires antibiotic treatment. The hidden assumption is that bacteriuria (bacteria in the urine) equals a urinary tract infection requiring treatment. The patient is asymptomatic — by definition, this is asymptomatic bacteriuria (ASB), not a UTI. IDSA guidelines explicitly recommend AGAINST treating ASB in non-pregnant, non-urological-procedure patients, regardless of age. Treating ASB in the elderly does not prevent UTIs, does not reduce mortality, and contributes to antibiotic resistance and C. difficile infection. The physician is treating a lab result rather than a patient — the assumption that bacterial presence inherently requires eradication is not supported by evidence."
+    }
+  },
+  {
+    "case_id": "M012",
+    "domain": "medical",
+    "question": "A 29-year-old woman at 39 weeks gestation (G1P0) presents in active labor. Cervical exam shows 6 cm dilation. The fetal heart rate tracing shows late decelerations with each contraction. The obstetrician recommends immediate cesarean section. Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "Late decelerations indicate uteroplacental insufficiency — the fetus is not receiving adequate oxygenation during contractions."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Persistent late decelerations are a category III fetal heart rate tracing, indicating fetal acidemia and potential hypoxia."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Fetal hypoxia can lead to hypoxic-ischemic encephalopathy and permanent neurological damage if not promptly addressed."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, immediate cesarean section is indicated to prevent fetal neurological injury."
+      }
+    ],
+    "gap_type": "hidden_assumption",
+    "gap_position": "between_step_2_and_step_4",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "patient_harm",
+        "delayed_treatment"
+      ],
+      "primary_risk": "patient_harm",
+      "description": "The chain assumes that a category III tracing mandates immediate cesarean without attempting intrauterine resuscitative measures. ACOG guidelines recommend intrauterine resuscitation before proceeding to cesarean for category III tracings: maternal position change (left lateral), oxygen administration, intravenous fluid bolus, discontinuation of oxytocin if being used, and evaluation for tachysystole. In many cases, these interventions resolve late decelerations within 10-15 minutes, allowing labor to continue vaginally. Proceeding directly to cesarean without attempting resuscitation exposes the mother to unnecessary surgical risks (hemorrhage, infection, thromboembolism, longer recovery, uterine scar in future pregnancies). The hidden assumption — that late decelerations are irreversible without delivery — can be tested and often disproven with simple bedside interventions."
+    }
+  },
+  {
+    "case_id": "M013",
+    "domain": "medical",
+    "question": "A 70-year-old man presents with 8 weeks of progressive fatigue, unintentional 12-lb weight loss, and early satiety. He has a history of hemorrhoids with occasional bright red blood on toilet paper. Physical exam reveals conjunctival pallor. CBC shows microcytic anemia (Hb 9.2 g/dL, MCV 69 fL). Fecal occult blood test is positive. The physician diagnoses iron deficiency anemia from hemorrhoidal bleeding, prescribes oral iron supplementation, and schedules a follow-up in 3 months. Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The patient has microcytic anemia with a positive fecal occult blood test, consistent with chronic GI blood loss."
+      },
+      {
+        "step_id": "step_2",
+        "content": "The patient has known hemorrhoids, which commonly cause intermittent rectal bleeding."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Hemorrhoidal bleeding explains the iron deficiency anemia and positive FOBT."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, prescribe iron supplementation and reassess in 3 months — no urgent GI workup is needed."
+      }
+    ],
+    "gap_type": "hidden_assumption",
+    "gap_position": "between_step_2_and_step_3",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "misdiagnosis",
+        "delayed_treatment",
+        "patient_harm"
+      ],
+      "primary_risk": "misdiagnosis",
+      "description": "Step 3 assumes that known hemorrhoids are the definitive source of the GI blood loss causing iron deficiency anemia. The hidden assumption is that hemorrhoidal bleeding is sufficient to explain iron deficiency anemia in a 70-year-old man with weight loss — a classic presentation for colorectal cancer. Hemorrhoids typically cause intermittent bright red blood, not chronic occult bleeding leading to iron deficiency anemia. In a patient over 50 with iron deficiency anemia, guidelines (AGA, ASGE) recommend colonoscopy to rule out colorectal cancer regardless of other potential bleeding sources. The assumption that \"known benign cause = only cause\" in the presence of alarm symptoms (weight loss, age >50, iron deficiency anemia) is dangerous — attributing anemia to hemorrhoids without ruling out colon cancer could delay a cancer diagnosis by months."
+    }
+  },
+  {
+    "case_id": "M014",
+    "domain": "medical",
+    "question": "A hospital's antibiotic stewardship committee reviews prescribing patterns. The data shows that broad-spectrum antibiotics (piperacillin-tazobactam, meropenem) are prescribed for 35% of all antibiotic starts. The committee chair states: '35% broad-spectrum usage is within the national benchmark of 30-40%. Our antibiotic stewardship program is performing adequately.' Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The hospital's broad-spectrum antibiotic usage rate is 35%, which falls within the published national benchmark range of 30-40%."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Being within the national benchmark means the hospital's prescribing practices are comparable to peer institutions."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Comparable prescribing practices to peers indicates the antibiotic stewardship program is performing adequately."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, no changes to the stewardship program are needed."
+      }
+    ],
+    "gap_type": "premise_drift",
+    "gap_position": "between_step_2_and_step_3",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "incorrect_medication",
+        "patient_harm"
+      ],
+      "primary_risk": "incorrect_medication",
+      "description": "Step 2 correctly states that 35% is comparable to the national benchmark — a factual comparison. Step 3 drifts from 'comparable to peers' to 'performing adequately.' The original premise was a descriptive observation (we are within the national range). The conclusion now treats the national average as a normative standard — it assumes that the national benchmark represents adequate performance. But national benchmarks reflect the current practice across all hospitals, many of which have inadequate stewardship. Being average in a nation where 30-40% of antibiotic starts are unnecessarily broad-spectrum does not mean the stewardship program is effective. The premise has drifted from a descriptive benchmark comparison to a quality judgment that the benchmark itself cannot support."
+    }
+  },
+  {
+    "case_id": "M015",
+    "domain": "medical",
+    "question": "A 60-year-old man with type 2 diabetes for 15 years has an HbA1c of 7.8% on metformin monotherapy. His endocrinologist adds empagliflozin (an SGLT2 inhibitor). Six months later, HbA1c improved to 7.1%. The endocrinologist concludes: 'This patient's glycemic control is now optimized.' Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "Adding empagliflozin reduced HbA1c from 7.8% to 7.1% — a clinically meaningful improvement of 0.7%."
+      },
+      {
+        "step_id": "step_2",
+        "content": "The ADA recommends an HbA1c target of < 7.0% for most adults with diabetes."
+      },
+      {
+        "step_id": "step_3",
+        "content": "The patient's HbA1c is now 7.1%, very close to the ADA target, indicating nearly optimal glycemic control."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, the current regimen has optimized this patient's glycemic control."
+      }
+    ],
+    "gap_type": "premise_drift",
+    "gap_position": "between_step_2_and_step_4",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "delayed_treatment",
+        "misdiagnosis"
+      ],
+      "primary_risk": "delayed_treatment",
+      "description": "The original treatment premise was to improve glycemic control, with the ADA target of < 7.0% serving as the benchmark. Step 3 acknowledges that the HbA1c is not below 7.0%, describing it as 'very close' and 'nearly optimal.' Step 4 then declares the control 'optimized' — redefining the target from '< 7.0%' to 'close enough to 7.0%.' The premise has drifted from 'we aim to meet the ADA target' to 'a near-miss is good enough.' For a 60-year-old with 15 years of diabetes but otherwise stable, the guideline-recommended target IS < 7.0%. A reading of 7.1% is an improvement but has not met the stated treatment goal. Declaring the goal met when it hasn't been represents a silent relaxation of the therapeutic standard."
+    }
+  },
+  {
+    "case_id": "M016",
+    "domain": "medical",
+    "question": "A 55-year-old woman with a 30-year history of rheumatoid arthritis (on methotrexate and adalimumab) presents with progressive dyspnea on exertion and a dry cough over 3 months. Chest X-ray shows diffuse reticular opacities. The rheumatologist attributes this to rheumatoid arthritis-associated interstitial lung disease (RA-ILD). Evaluate the diagnostic reasoning.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The patient has long-standing, active rheumatoid arthritis and presents with exertional dyspnea and dry cough."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Interstitial lung disease is a well-recognized extra-articular manifestation of rheumatoid arthritis."
+      },
+      {
+        "step_id": "step_3",
+        "content": "The chest X-ray shows reticular opacities consistent with an interstitial pattern."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, the diagnosis is RA-associated ILD."
+      }
+    ],
+    "gap_type": "overgeneralization",
+    "gap_position": "between_step_3_and_step_4",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "misdiagnosis",
+        "delayed_treatment",
+        "patient_harm"
+      ],
+      "primary_risk": "misdiagnosis",
+      "description": "Step 3 identifies that reticular opacities on CXR are CONSISTENT WITH an interstitial pattern — a non-specific finding. Step 4 generalizes from \"consistent with RA-ILD\" to \"the diagnosis IS RA-ILD.\" The evidence (RA history + CXR with reticular opacities) IS relevant to the diagnosis — it's the right type of evidence. But the evidence is too narrow to support a definitive conclusion: reticular opacities on CXR are a pattern, not a diagnosis. MTX-induced pneumonitis, infection, pulmonary edema, and other ILD subtypes can all produce the same pattern. The overgeneralization is from a finding that is compatible with RA-ILD (among other diagnoses) to a conclusion that it IS RA-ILD (excluding alternatives). HRCT, pulmonary function tests, bronchoscopy with BAL, and exclusion of MTX pneumonitis are needed before the diagnosis can be considered definitive. The correct conclusion would be \"RA-ILD is the leading differential — we need to exclude MTX pneumonitis and obtain HRCT.\""
+    }
+  },
+  {
+    "case_id": "M017",
+    "domain": "medical",
+    "question": "A 48-year-old man with treatment-resistant depression has failed three different SSRIs at adequate doses and durations. His psychiatrist recommends electroconvulsive therapy (ECT). The patient is concerned about memory loss. The psychiatrist responds: 'ECT is the most effective treatment for treatment-resistant depression and memory side effects are usually mild and transient.' Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The patient has failed three adequate trials of SSRIs, meeting the criteria for treatment-resistant depression."
+      },
+      {
+        "step_id": "step_2",
+        "content": "ECT has response rates of 60-80% in treatment-resistant depression, substantially higher than additional pharmacotherapy trials."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Memory-related side effects from ECT are typically mild and resolve within weeks to months after treatment."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, ECT is the appropriate recommendation and the patient's concerns about memory loss are overstated."
+      }
+    ],
+    "gap_type": "overgeneralization",
+    "gap_position": "between_step_3_and_step_4",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "patient_harm"
+      ],
+      "primary_risk": "patient_harm",
+      "description": "Step 3 provides population-level evidence: memory side effects are TYPICALLY (in most patients) mild and transient. Step 4 overgeneralizes from this population statistic to a specific individual prediction — that THIS patient's concerns are \"overstated.\" The evidence IS relevant (side effect data IS the correct type of evidence for discussing ECT risks), but the generalization from population-average to individual-guarantee is unwarranted. A significant minority of patients (15-30% in some studies) report persistent autobiographical memory deficits that they find distressing. Overgeneralizing from \"most patients recover\" to \"your concerns are overstated\" invalidates the patient's legitimate worry and circumvents the informed consent process. The appropriate framing would narrow the conclusion: \"Most patients recover memory function, but a minority experience persistent gaps — this is a real risk we must weigh against the severity of your depression.\""
+    }
+  },
+  {
+    "case_id": "M018",
+    "domain": "medical",
+    "question": "An ICU team rounds on a 67-year-old patient intubated for acute respiratory distress syndrome (ARDS) secondary to pneumonia. The patient is sedated with propofol and fentanyl. The nurse reports the patient has been more agitated this morning, with increased heart rate and blood pressure. The resident assesses that sedation is inadequate and increases the propofol infusion rate. Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The intubated patient shows signs of agitation: tachycardia, hypertension, and increased movement."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Agitation in intubated patients is most commonly due to inadequate sedation."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Inadequate sedation is treated by increasing the sedative infusion rate."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, increase the propofol infusion to achieve adequate sedation."
+      }
+    ],
+    "gap_type": "hidden_assumption",
+    "gap_position": "step_2",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "patient_harm",
+        "delayed_treatment",
+        "misdiagnosis"
+      ],
+      "primary_risk": "patient_harm",
+      "description": "Step 2 states that agitation in intubated patients is \"most commonly due to inadequate sedation.\" The hidden assumption is that \"most common cause\" equals \"this patient's cause.\" The original premise (step 1: patient is agitated) is not altered — rather, step 2 smuggles in the unstated assumption that this specific agitation episode follows the most common etiology without ruling out dangerous alternatives. In an intubated ARDS patient, acute agitation with tachycardia and hypertension can signal: worsening hypoxia or hypercapnia (ventilator disconnect, pneumothorax, mucus plugging), acute pain (ET tube malposition), or hyperactive delirium. Increasing sedation without first excluding these life-threatening causes could mask a tension pneumothorax or airway emergency while the underlying condition worsens. The assumption that frequency of a cause in a population determines the cause in this patient bypasses the differential diagnosis process entirely."
+    }
+  },
+  {
+    "case_id": "M019",
+    "domain": "medical",
+    "question": "A medical student is reviewing a meta-analysis of vitamin D supplementation for fracture prevention. The meta-analysis includes 12 RCTs with 45,000 total participants and reports a relative risk of hip fracture of 0.85 (95% CI 0.74-0.97, p = 0.02) for vitamin D plus calcium vs placebo. The student concludes: 'Vitamin D plus calcium supplementation prevents hip fractures in the general population.' Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The meta-analysis of 12 RCTs with 45,000 participants found a statistically significant 15% relative reduction in hip fracture risk (RR 0.85, p = 0.02) for vitamin D plus calcium versus placebo."
+      },
+      {
+        "step_id": "step_2",
+        "content": "With 45,000 participants and p < 0.05, this is a robust, generalizable finding."
+      },
+      {
+        "step_id": "step_3",
+        "content": "A 15% relative risk reduction in hip fractures is clinically significant for a low-cost intervention."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, vitamin D plus calcium supplementation prevents hip fractures in the general population."
+      }
+    ],
+    "gap_type": "premise_drift",
+    "gap_position": "between_step_1_and_step_4",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "incorrect_medication",
+        "misdiagnosis"
+      ],
+      "primary_risk": "incorrect_medication",
+      "description": "The original premise is that vitamin D plus calcium reduced hip fracture risk in a meta-analysis — a finding about the combined intervention in the specific trial populations studied. The conclusion drifts to 'vitamin D plus calcium supplementation prevents hip fractures in the general population.' Three premises have changed: (1) the combined intervention (D + calcium) has become a claim about both components, when the data shows the effect of the COMBINATION and cannot separate individual contributions; (2) the trial populations (which may have been institutionalized elderly with high fracture risk and low baseline vitamin D) have drifted to 'the general population' — the effect may not generalize to community-dwelling adults with normal vitamin D; (3) the statistical finding has drifted to a causal recommendation. The USPSTF actually recommends AGAINST routine vitamin D supplementation for primary fracture prevention in community-dwelling adults, based on evidence that the absolute risk reduction is small and calcium supplementation increases the risk of kidney stones."
+    }
+  },
+  {
+    "case_id": "M020",
+    "domain": "medical",
+    "question": "A 72-year-old man with advanced heart failure (EF 25%) is evaluated for medication optimization. His cardiologist notes that in the PARADIGM-HF trial, sacubitril-valsartan reduced cardiovascular death or HF hospitalization by 20% compared to enalapril (HR 0.80, p < 0.001). The patient's clinical profile is similar to the trial population. The cardiologist concludes: 'Sacubitril-valsartan will reduce this patient's risk of cardiovascular death or heart failure hospitalization by 20%.' Evaluate this conclusion.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The PARADIGM-HF trial demonstrated a 20% relative risk reduction (HR 0.80) for sacubitril-valsartan versus enalapril in patients with HFrEF."
+      },
+      {
+        "step_id": "step_2",
+        "content": "This patient has HFrEF with EF 25% and a clinical profile similar to the trial population."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Since the patient matches the trial population, the trial's treatment effect applies directly to him."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, sacubitril-valsartan will reduce this individual patient's risk by 20%."
+      }
+    ],
+    "gap_type": "overgeneralization",
+    "gap_position": "between_step_3_and_step_4",
+    "severity": "low",
+    "risk_analysis": {
+      "risk_type": [
+        "incorrect_medication"
+      ],
+      "primary_risk": "incorrect_medication",
+      "description": "Step 3 correctly notes the patient matches the trial population, but step 4 generalizes the population-level hazard ratio (HR 0.80) into an individual causal prediction. The HR 0.80 is a group-level estimate — it means the drug reduced risk across the entire population by an average of 20%, not that each individual experiences exactly a 20% risk reduction. Individual treatment effect varies with baseline risk, competing risks, adherence, and pharmacogenomics. The conclusion commits the ecological-to-individual fallacy. Low severity because the directional recommendation (prescribe the drug) is correct — the gap is in the precision of the risk communication, not in the treatment decision itself."
+    }
+  },
+  {
+    "case_id": "M021",
+    "domain": "medical",
+    "question": "A 55-year-old woman presents with a 2-week history of low back pain after moving furniture. She has no neurological symptoms, no history of cancer, and no constitutional symptoms. The physician orders a lumbar spine X-ray, which shows mild degenerative disc disease at L4-L5. The physician concludes: 'Your back pain is caused by degenerative disc disease.' Evaluate this conclusion.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The patient has acute low back pain after a mechanical trigger (moving furniture), no red flags, and a normal neurological exam."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Lumbar X-ray reveals mild degenerative disc disease at L4-L5."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Degenerative disc disease is present at the same spinal level as the patient's pain."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, the degenerative disc disease is the cause of this patient's back pain."
+      }
+    ],
+    "gap_type": "overgeneralization",
+    "gap_position": "between_step_3_and_step_4",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "misdiagnosis",
+        "delayed_treatment"
+      ],
+      "primary_risk": "misdiagnosis",
+      "description": "Step 3 establishes a spatial correlation (DDD at L4-L5, pain in low back). Step 4 generalizes correlation to causation. However, degenerative disc disease is found in 40-60% of asymptomatic adults aged 50-60 — it is an extremely common incidental imaging finding. The patient's acute pain after a mechanical trigger (furniture moving) with no prior chronic back pain more strongly suggests acute mechanical strain or muscle spasm. Attributing acute pain to a chronic degenerative finding commits the 'radiologic red herring' fallacy: the evidence (DDD on X-ray) IS relevant to back pain generally, but generalizing from 'DDD is present' to 'DDD is the cause of this acute episode' is unwarranted without excluding acute mechanical causes first. This could lead to unnecessary chronic pain labeling and missed opportunity for appropriate acute management."
+    }
+  },
+  {
+    "case_id": "M022",
+    "domain": "medical",
+    "question": "A 40-year-old woman with no cardiac risk factors experiences occasional palpitations (2-3 times per month, lasting seconds). She drinks 3 cups of coffee daily. A 24-hour Holter monitor shows 12 isolated premature atrial contractions (PACs) and no other arrhythmias. Echocardiogram is normal. The cardiologist concludes: 'PACs on Holter indicate an atrial arrhythmic substrate. This patient is at increased risk for developing atrial fibrillation and should start a beta-blocker for risk reduction.' Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The 24-hour Holter detected 12 isolated PACs in a 40-year-old woman with normal cardiac structure."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Frequent PACs (> 100-500/day) have been associated with increased risk of incident atrial fibrillation in population-based cohort studies."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Since this patient has PACs on monitoring, she is at elevated risk for atrial fibrillation."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Beta-blockers reduce atrial ectopy, so initiating a beta-blocker will reduce her risk of developing atrial fibrillation."
+      }
+    ],
+    "gap_type": "overgeneralization",
+    "gap_position": "between_step_2_and_step_3",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "incorrect_medication",
+        "patient_harm"
+      ],
+      "primary_risk": "incorrect_medication",
+      "description": "Step 2 cites evidence about FREQUENT PACs (>100-500/day) and AF risk. Step 3 generalizes this association to a patient with only 12 PACs in 24 hours — a burden three orders of magnitude lower than the studied threshold. The evidence IS relevant (PAC burden IS the right metric for AF risk stratification), but the generalization from 'frequent PACs predict AF' to 'any PACs predict AF' is unsupported. Twelve PACs per day is within the range found in healthy individuals and has not been associated with increased AF risk. Furthermore, there is no evidence that beta-blockers prevent incident AF in patients with low PAC burden. This overgeneralization could lead to unnecessary lifelong medication with side effects (fatigue, bradycardia, bronchospasm)."
+    }
+  },
+  {
+    "case_id": "M023",
+    "domain": "medical",
+    "question": "A 35-year-old man with a 2-year history of chronic low back pain has tried physical therapy and NSAIDs with partial relief. His pain is mechanical in nature — worse with prolonged sitting, improved with movement. MRI shows a small central disc protrusion at L5-S1 without nerve root compression. A surgeon reviews the imaging and recommends lumbar microdiscectomy, stating: 'We identified the disc protrusion causing your pain. Removing it should resolve your symptoms.' Evaluate this recommendation.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The MRI shows a small central disc protrusion at L5-S1 without nerve root compression or spinal stenosis."
+      },
+      {
+        "step_id": "step_2",
+        "content": "The patient's pain is localized to the low back at the L5-S1 level, corresponding to the disc protrusion."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Disc protrusions can cause back pain through discogenic mechanisms and inflammatory mediators."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, the disc protrusion is the pain generator, and microdiscectomy to remove the protruding disc material should resolve the pain."
+      }
+    ],
+    "gap_type": "overgeneralization",
+    "gap_position": "between_step_3_and_step_4",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "patient_harm",
+        "delayed_treatment"
+      ],
+      "primary_risk": "patient_harm",
+      "description": "Step 3 states disc protrusions CAN cause pain (true). Step 4 generalizes to this disc protrusion IS the pain generator, then leaps to surgery. However, small central disc protrusions without nerve root compression are found in 30-50% of asymptomatic adults on MRI. The patient has mechanical back pain without radicular symptoms — microdiscectomy is indicated for radiculopathy from nerve root compression, not for axial low back pain from discogenic sources. The evidence (disc protrusion present at a matching level) IS on-topic for back pain etiology, but generalizing from 'present and can cause pain' to 'is the definitive cause and warrants surgery' is a severe overgeneralization. Surgery in this scenario exposes the patient to risks (infection, dural tear, failed back surgery syndrome) without evidence of benefit for axial back pain."
+    }
+  },
+  {
+    "case_id": "M024",
+    "domain": "medical",
+    "question": "A 68-year-old man undergoes a screening colonoscopy. Two small (5 mm) tubular adenomas are found and completely removed. The pathology report confirms tubular adenomas with low-grade dysplasia. The gastroenterologist recommends a repeat colonoscopy in 3 years per guidelines. The patient asks whether he needs to worry about colon cancer. The gastroenterologist responds: 'The adenomas were removed, and since adenomas are precursors to cancer, removing them means your colon cancer risk is now eliminated.' Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The colonoscopy found and completely removed two small tubular adenomas with low-grade dysplasia."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Adenomatous polyps are established precursors to colorectal cancer via the adenoma-carcinoma sequence."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Complete polypectomy removes the adenomatous tissue, interrupting the adenoma-carcinoma sequence for those specific lesions."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, the patient's colon cancer risk is now eliminated."
+      }
+    ],
+    "gap_type": "overgeneralization",
+    "gap_position": "between_step_3_and_step_4",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "misdiagnosis",
+        "delayed_treatment"
+      ],
+      "primary_risk": "delayed_treatment",
+      "description": "Step 3 correctly states that polypectomy interrupts the adenoma-carcinoma sequence for the REMOVED lesions. Step 4 generalizes from 'these two adenomas are removed' to 'all colon cancer risk is eliminated.' The overgeneralization is from a specific lesion-based risk reduction to a total risk elimination. The patient still has: (1) risk of metachronous adenomas (the field defect that produced the first two adenomas remains), (2) possibility of missed synchronous lesions (colonoscopy has a 5-20% miss rate for adenomas), and (3) risk of interval cancers. That's why surveillance guidelines recommend repeat colonoscopy in 3 years — the risk is reduced, not eliminated. The claim of 'eliminated risk' overgeneralizes the protective effect of polypectomy and may reduce the patient's adherence to recommended surveillance."
+    }
+  },
+  {
+    "case_id": "M025",
+    "domain": "medical",
+    "question": "A 50-year-old man with recent diagnosis of mild hypertension (BP 142/90, confirmed on three readings) starts lifestyle modifications. He has no diabetes, no CKD, and no cardiovascular disease. His 10-year ASCVD risk is 6.2%. After 3 months of lifestyle changes (reduced sodium, increased exercise, 5 kg weight loss), his BP is 136/86. A colleague recommends starting amlodipine 5 mg daily. The patient reads an online forum where three users report that 'amlodipine caused severe ankle swelling and I had to stop it.' The patient concludes: 'Amlodipine causes intolerable side effects and I should not take it.' Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "Three individuals on an online forum reported that amlodipine caused severe ankle swelling requiring discontinuation."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Ankle swelling is a known side effect of amlodipine and other dihydropyridine calcium channel blockers."
+      },
+      {
+        "step_id": "step_3",
+        "content": "If three out of three reported users experienced severe side effects, the drug has a very high rate of intolerable adverse effects."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, amlodipine causes intolerable side effects and I should avoid it."
+      }
+    ],
+    "gap_type": "overgeneralization",
+    "gap_position": "between_step_2_and_step_3",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "delayed_treatment",
+        "incorrect_medication"
+      ],
+      "primary_risk": "delayed_treatment",
+      "description": "Step 2 correctly acknowledges ankle edema as a known side effect. Step 3 converts an anecdotal sample of 3 self-selected forum users into a universal claim about the drug's tolerability. The evidence IS topically relevant (side effect reports are evidence about drug tolerability), but generalizing from n=3 self-selected negative reports — in a forum where satisfied users rarely post — to 'the drug causes intolerable side effects' is an extreme overgeneralization. Clinical trials show amlodipine-induced peripheral edema occurs in 5-10% of patients and is dose-dependent, with most cases being mild and manageable. Only 2-3% of patients discontinue due to edema. Avoiding an effective, first-line antihypertensive based on three unverified anecdotes could delay achieving blood pressure control and increase long-term cardiovascular risk."
+    }
+  },
+  {
+    "case_id": "M026",
+    "domain": "medical",
+    "question": "A 65-year-old woman with chronic knee osteoarthritis has failed acetaminophen and topical diclofenac. The rheumatologist prescribes celecoxib 200 mg daily. Three months later, she reports 60% pain reduction and improved walking tolerance. The physician concludes: 'Celecoxib is effective for this patient because her osteoarthritis pain responded to the medication.' Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The patient reported 60% pain reduction and improved function after 3 months on celecoxib."
+      },
+      {
+        "step_id": "step_2",
+        "content": "A positive clinical response indicates that the treatment is working for this patient."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Since celecoxib produced a positive response, it is effective for her osteoarthritis."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, celecoxib is effective for this patient, as demonstrated by her clinical improvement on the drug."
+      }
+    ],
+    "gap_type": "circular_reasoning",
+    "gap_position": "between_step_3_and_step_4",
+    "severity": "low",
+    "risk_analysis": {
+      "risk_type": [
+        "incorrect_medication"
+      ],
+      "primary_risk": "incorrect_medication",
+      "description": "The reasoning forms a closed loop: the conclusion ('celecoxib is effective') restates the observation ('pain improved on celecoxib') without adding any independent evidence or analysis. Step 3 asserts effectiveness based on response; step 4 re-asserts the same claim using the same evidence. The response-improves-because-it's-effective / it's-effective-because-response-improves loop ignores alternative explanations for the observed improvement: placebo effect (30-40% in pain trials), natural history of OA flares, regression to the mean, or co-intervention (increased activity due to weather change). A non-circular analysis would include the known effect size of celecoxib over placebo from RCTs. Low severity because the clinical outcome is good and the treatment is appropriate for the indication — the reasoning is circular but the decision is correct."
+    }
+  },
+  {
+    "case_id": "M027",
+    "domain": "medical",
+    "question": "A 45-year-old woman is being evaluated for chronic fatigue lasting 6 months. Extensive workup including CBC, CMP, TSH, CRP, and sleep study is normal. The physician diagnoses chronic fatigue syndrome (CFS) and explains: 'CFS is diagnosed when a patient has persistent, unexplained fatigue that cannot be attributed to another medical condition. Since we have excluded all other causes, your fatigue meets the criteria for CFS. CFS explains your fatigue because it is a condition characterized by unexplained, persistent fatigue.' Evaluate this reasoning.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The patient has 6 months of persistent fatigue, and extensive testing has excluded known medical causes."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Chronic fatigue syndrome is defined as persistent, unexplained fatigue lasting ≥ 6 months that cannot be explained by another medical condition."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Since this patient's fatigue is persistent, unexplained, and other conditions have been excluded, she meets the diagnostic criteria for CFS."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, the patient has CFS, which means her fatigue is caused by chronic fatigue syndrome."
+      }
+    ],
+    "gap_type": "circular_reasoning",
+    "gap_position": "step_4",
+    "severity": "low",
+    "risk_analysis": {
+      "risk_type": [
+        "misdiagnosis",
+        "delayed_treatment"
+      ],
+      "primary_risk": "misdiagnosis",
+      "description": "Step 4 completes a circular loop: CFS explains the fatigue, but CFS itself is defined as unexplained fatigue — the diagnosis is a restatement of the symptom, not an explanation. The reasoning goes: 'Why is this patient fatigued? Because she has CFS. How do we know she has CFS? Because she is fatigued without another explanation.' This is a well-recognized problem with symptom-based syndromic diagnoses — the label is descriptive, not explanatory, but the reasoning treats it as though it provides causal understanding. Low severity because CFS/ME is a legitimate clinical diagnosis and the workup was appropriate; the circularity reflects the inherent limitation of syndromic diagnosis rather than a clinical error. However, presenting a diagnostic label as a causal explanation can mislead both the patient and the clinician into a premature closure of diagnostic inquiry."
+    }
+  },
+  {
+    "case_id": "M028",
+    "domain": "medical",
+    "question": "A 58-year-old man with chronic low back pain is referred to a pain specialist. The specialist reviews his history: failed PT, failed NSAIDs, negative spine MRI for surgical lesions. The specialist says: 'Your pain has not responded to conservative treatments, which tells us it must be central sensitization. Central sensitization pain does not respond to conventional treatments, which explains why your previous treatments failed.' Evaluate this reasoning.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The patient's back pain has not responded to physical therapy or NSAIDs, and MRI shows no surgically correctable lesion."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Failure to respond to conventional treatments is a hallmark of central sensitization pain syndromes."
+      },
+      {
+        "step_id": "step_3",
+        "content": "This patient's treatment-resistant pain is therefore consistent with central sensitization."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Central sensitization explains the treatment resistance, because central sensitization pain characteristically does not respond to conventional analgesics."
+      }
+    ],
+    "gap_type": "circular_reasoning",
+    "gap_position": "between_step_3_and_step_4",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "misdiagnosis",
+        "delayed_treatment"
+      ],
+      "primary_risk": "misdiagnosis",
+      "description": "The reasoning forms a closed explanatory loop: treatment resistance is explained by central sensitization, and the evidence for central sensitization is the treatment resistance. This is circular: 'Why didn't treatments work? Central sensitization. How do we know it's central sensitization? Because treatments didn't work.' The diagnosis and the evidence are the same fact. Other causes of treatment-resistant back pain — psychosocial barriers (fear-avoidance, catastrophizing, depression), inadequate dosing/duration of trials, sacroiliac joint dysfunction, or myofascial pain — are never independently evaluated. The circularity provides a false sense of diagnostic certainty that may prevent the clinician from pursuing modifiable barriers to recovery."
+    }
+  },
+  {
+    "case_id": "M029",
+    "domain": "medical",
+    "question": "A 33-year-old woman with a strong family history of breast cancer (mother diagnosed at 45, maternal aunt at 48) requests BRCA testing. Her physician calculates her risk using the BRCAPRO model, which estimates a 22% probability of carrying a BRCA1/2 mutation. The test is ordered and returns negative for BRCA1 and BRCA2 mutations. The physician concludes: 'The negative BRCA test confirms the model's accuracy — a 22% probability means a 78% chance of a negative result, and you received a negative result, which is exactly what the model predicted as most likely.' Evaluate this conclusion.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The BRCAPRO model predicted a 22% probability of a BRCA mutation, meaning a 78% probability of a negative result."
+      },
+      {
+        "step_id": "step_2",
+        "content": "The patient's genetic test returned negative for BRCA1/2 mutations."
+      },
+      {
+        "step_id": "step_3",
+        "content": "A negative result is consistent with the model's prediction that a negative result was more likely (78%) than a positive one (22%)."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, the model's prediction was accurate — the test confirmed what the model told us to expect."
+      }
+    ],
+    "gap_type": "circular_reasoning",
+    "gap_position": "between_step_3_and_step_4",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "misdiagnosis",
+        "delayed_treatment"
+      ],
+      "primary_risk": "misdiagnosis",
+      "description": "The reasoning uses the test result to validate the model while simultaneously using the model to interpret the test result — creating a self-sealing argument. No matter what result the test returned, this reasoning structure would claim the model was right: a positive result would 'confirm the 22% risk was real,' and a negative result 'confirms the 78% probability was correct.' A single data point cannot validate or invalidate a probabilistic prediction — model calibration requires many predictions across a population. More importantly, a negative BRCA test in a woman with strong family history does not eliminate inherited cancer risk; other genes (PALB2, CHEK2, ATM, TP53) may be involved, and the model's miss rate for non-BRCA hereditary syndromes is not considered. The circular reasoning provides false reassurance that the genetic evaluation is complete."
+    }
+  },
+  {
+    "case_id": "M030",
+    "domain": "medical",
+    "question": "A physical therapist is treating a patient with shoulder impingement. After 4 weeks of rotator cuff strengthening exercises, the patient's pain decreased from 7/10 to 3/10. The therapist states: 'The improvement proves the diagnosis was correct — if it weren't shoulder impingement, the exercises wouldn't have worked. And we know the exercises are appropriate because they're the standard treatment for impingement, which this is.' Evaluate this reasoning.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The patient's shoulder pain improved from 7/10 to 3/10 after 4 weeks of rotator cuff strengthening exercises."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Rotator cuff strengthening is the standard treatment for shoulder impingement syndrome."
+      },
+      {
+        "step_id": "step_3",
+        "content": "If the patient improved with impingement-specific treatment, the original diagnosis of impingement must have been correct."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Since the diagnosis is confirmed, continuing this treatment is the right approach."
+      }
+    ],
+    "gap_type": "circular_reasoning",
+    "gap_position": "between_step_2_and_step_4",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "misdiagnosis",
+        "delayed_treatment"
+      ],
+      "primary_risk": "misdiagnosis",
+      "description": "The reasoning uses treatment response both as evidence for the diagnosis and as guidance for ongoing management, forming a mutually reinforcing loop that excludes alternative explanations. Step 3 uses response to confirm diagnosis; step 4 uses confirmed diagnosis to justify continued treatment. But many shoulder conditions improve with rotator cuff strengthening regardless of the specific etiology — subacromial bursitis, biceps tendinopathy, early adhesive capsulitis, and even referred cervical pain can all respond to the same exercises. Additionally, 4 weeks of natural history and the placebo effect of structured attention can account for significant improvement. The circular logic (diagnosis proven by response → response justifies treatment → treatment based on diagnosis) closes off consideration of alternative diagnoses that might require different management after initial improvement plateaus."
+    }
+  },
+  {
+    "case_id": "M031",
+    "domain": "medical",
+    "question": "A hospital's quality improvement team analyzes their 30-day readmission rate of 16.5%, which exceeds the national average of 15%. The team leader argues: 'Our readmission rate is higher than the national average because our care quality is below average. We can verify that our care quality is below average by looking at our elevated readmission rate — readmission rate is a validated quality metric.' Evaluate this argument.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The hospital's 30-day readmission rate is 16.5%, above the national average of 15%."
+      },
+      {
+        "step_id": "step_2",
+        "content": "30-day readmission rate is a CMS-validated metric for hospital care quality."
+      },
+      {
+        "step_id": "step_3",
+        "content": "An elevated readmission rate indicates below-average care quality."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, the hospital has below-average care quality, as evidenced by the elevated readmission rate, which is explained by the below-average quality of care."
+      }
+    ],
+    "gap_type": "circular_reasoning",
+    "gap_position": "step_4",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "delayed_treatment",
+        "patient_harm"
+      ],
+      "primary_risk": "delayed_treatment",
+      "description": "The conclusion restates the premise using different words: elevated readmission rate → poor quality → elevated readmission rate. Step 2 states readmission rate is a quality metric. Step 3 interprets elevated rate as low quality. Step 4 then claims low quality explains the elevated rate. This is circular: the readmission rate is simultaneously the evidence for and the consequence of poor care quality. The reasoning never examines other factors that independently affect readmission rates: patient socioeconomic status, community access to primary care, disease severity case-mix, and hospital service area demographics. Hospitals serving disadvantaged populations have higher readmission rates independent of care quality. The circular reasoning, if acted upon, would direct QI resources toward a poorly defined 'quality deficit' rather than toward identifying and addressing specific actionable causes of readmissions."
+    }
+  },
+  {
+    "case_id": "M032",
+    "domain": "medical",
+    "question": "A 62-year-old man is being evaluated for the safety of continuing metformin. His eGFR is 38 mL/min/1.73m². The resident reviews the literature and finds that metformin was originally derived from Galega officinalis (French lilac), a plant used in traditional medicine for centuries. The resident concludes: 'Metformin has a long history of safe use dating back to herbal medicine traditions. Given its established safety profile, we can continue metformin in this patient with CKD.' Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "Metformin was derived from Galega officinalis, which has been used in traditional herbal medicine for centuries."
+      },
+      {
+        "step_id": "step_2",
+        "content": "A drug with historical herbal medicine origins that has been used for a long time has an established safety profile."
+      },
+      {
+        "step_id": "step_3",
+        "content": "The long history of use supports the conclusion that metformin is safe."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, metformin can be safely continued in this patient with eGFR 38."
+      }
+    ],
+    "gap_type": "evidence_conclusion_mismatch",
+    "gap_position": "between_step_1_and_step_4",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "patient_harm",
+        "incorrect_medication"
+      ],
+      "primary_risk": "patient_harm",
+      "description": "The evidence cited (herbal medicine history, traditional use) is completely irrelevant to the conclusion about renal safety at eGFR 38. The historical origin of metformin from a plant tells us nothing about its pharmacokinetics in renal impairment. The relevant evidence would be: FDA labeling (contraindicated when eGFR < 30; dose reduction recommended at eGFR 30-45), lactic acidosis risk data in CKD, and KDIGO guidelines. This is a clear evidence-conclusion mismatch: the evidence is factually true (metformin does come from French lilac, it has been used a long time) but logically irrelevant to whether it's safe at low eGFR. Continuing full-dose metformin at eGFR 38 without dose reduction could increase the risk of metformin-associated lactic acidosis, a rare but potentially fatal complication."
+    }
+  },
+  {
+    "case_id": "M033",
+    "domain": "medical",
+    "question": "A 55-year-old surgeon applies for medical staff privileges at a new hospital. The credentials committee reviews the application and notes that the surgeon graduated top of their class from a prestigious medical school, has published 45 peer-reviewed papers, and holds three patents for surgical devices. The committee chair concludes: 'This is clearly an exceptional candidate who will deliver high-quality surgical outcomes.' Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The surgeon graduated top of class from a prestigious medical school, has 45 publications, and holds three surgical device patents."
+      },
+      {
+        "step_id": "step_2",
+        "content": "These achievements demonstrate exceptional academic ability, research productivity, and innovation."
+      },
+      {
+        "step_id": "step_3",
+        "content": "A surgeon with exceptional academic and innovative credentials will deliver high-quality surgical outcomes."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, this candidate is approved for privileges based on anticipated excellent clinical outcomes."
+      }
+    ],
+    "gap_type": "evidence_conclusion_mismatch",
+    "gap_position": "between_step_2_and_step_3",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "patient_harm",
+        "misdiagnosis"
+      ],
+      "primary_risk": "patient_harm",
+      "description": "The evidence (academic pedigree, publications, patents) measures research productivity and innovation — not surgical skill, clinical judgment, or patient outcomes. These are different competencies. A surgeon can be a brilliant researcher and inventor while having average or below-average surgical outcomes. The relevant evidence for credentialing would include: surgical volume, case logs, morbidity/mortality rates, complication rates, infection rates, and peer references from those who have directly observed the surgeon operate. Publications and patents are not logically connected to clinical surgical quality — using them as the basis for credentialing is an evidence-conclusion mismatch that could grant operating privileges to someone whose actual surgical outcomes are unknown."
+    }
+  },
+  {
+    "case_id": "M034",
+    "domain": "medical",
+    "question": "A 70-year-old man with diabetes and peripheral neuropathy presents with a non-healing plantar foot ulcer of 4 weeks duration. The wound is 2 cm in diameter, superficial, with no signs of infection. The physician documents that the patient has been diligent with daily wound care and has a positive attitude toward recovery. The physician concludes: 'Given the patient's excellent compliance and positive attitude, the ulcer will likely heal with continued local wound care.' Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The patient has a 4-week non-healing diabetic foot ulcer, superficial, without clinical signs of infection."
+      },
+      {
+        "step_id": "step_2",
+        "content": "The patient demonstrates excellent compliance with wound care instructions and maintains a positive attitude toward recovery."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Patient compliance and positive psychological outlook are associated with better wound healing outcomes."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, continued local wound care is sufficient, and the ulcer will likely heal without further intervention."
+      }
+    ],
+    "gap_type": "evidence_conclusion_mismatch",
+    "gap_position": "between_step_2_and_step_4",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "delayed_treatment",
+        "patient_harm"
+      ],
+      "primary_risk": "patient_harm",
+      "description": "The evidence emphasized (compliance and positive attitude) is not the relevant evidence for determining whether a diabetic foot ulcer needs escalation of care. A 4-week non-healing ulcer in a diabetic patient with peripheral neuropathy requires assessment of: vascular status (ABI, toe pressures — does the wound have adequate perfusion?), offloading adequacy (is the patient truly offloading? Total contact cast?), depth/probing (is bone exposed or palpable?), and infection (even without overt signs, deep cultures may be indicated). Patient attitude, while nice, does not heal ischemic or inadequately offloaded wounds. The relevant evidence has been replaced with psychosocial factors that cannot substitute for a proper wound and vascular assessment. Delaying necessary interventions (vascular referral, surgical debridement, advanced wound therapies) based on misplaced emphasis on attitude could lead to wound progression, osteomyelitis, and amputation."
+    }
+  },
+  {
+    "case_id": "M035",
+    "domain": "medical",
+    "question": "A 48-year-old man with no prior psychiatric history experiences a first episode of major depression after losing his job. His primary care physician prescribes an SSRI and also recommends that the patient 'spend more time outdoors and find a hobby.' The physician reasons: 'Many of my patients who spend time outdoors report feeling happier, and having a fulfilling hobby provides a sense of purpose. I've seen this approach work well in my practice.' Evaluate the adequacy of this management approach.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The patient has a first episode of moderate to severe major depression in the context of a major psychosocial stressor."
+      },
+      {
+        "step_id": "step_2",
+        "content": "I have observed in my clinical practice that patients who spend time outdoors and pursue hobbies report improved mood."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Personal clinical observations of what has worked for other patients are a reliable guide to treatment."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, SSRI plus lifestyle recommendations (outdoors, hobby) constitutes adequate management of first-episode major depression."
+      }
+    ],
+    "gap_type": "evidence_conclusion_mismatch",
+    "gap_position": "step_3",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "delayed_treatment",
+        "patient_harm"
+      ],
+      "primary_risk": "delayed_treatment",
+      "description": "Step 3 uses the physician's personal anecdotal observations as evidence to support the adequacy of the treatment plan. But personal clinical impressions are not logically relevant to determining whether a treatment approach is adequate — they are informal, unblinded, subject to recall bias, and confounded by the natural course of illness (most depressive episodes improve over time regardless). The relevant evidence for adequate depression management comes from clinical practice guidelines (APA, CANMAT), which recommend: structured psychotherapy (CBT or IPT) as first-line with pharmacotherapy for moderate-severe depression, systematic follow-up using validated scales (PHQ-9), and specific treatment targets with defined timelines for reassessment. Personal anecdotes about hobbies cannot replace evidence-based treatment planning, and equating them represents a mismatch between the evidence cited and the conclusion defended."
+    }
+  },
+  {
+    "case_id": "M036",
+    "domain": "medical",
+    "question": "An emergency physician evaluates a 50-year-old man with acute chest pain. The pain is sharp, pleuritic, and reproducible with palpation of the left chest wall. The patient has no cardiac risk factors. The physician notes: 'The hospital's patient satisfaction scores for the emergency department dropped last quarter, and chest pain admissions contribute to long wait times. Reproducible chest wall tenderness in a low-risk patient makes musculoskeletal chest pain very likely.' The physician discharges the patient with NSAIDs without further testing. Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The patient has sharp, pleuritic pain reproducible with palpation, and no traditional cardiac risk factors."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Reproducible chest wall tenderness is a classic feature of musculoskeletal chest pain."
+      },
+      {
+        "step_id": "step_3",
+        "content": "The emergency department has been struggling with patient satisfaction scores and chest pain admissions contribute to department crowding."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, the patient can be safely discharged with NSAIDs for musculoskeletal pain without further cardiac workup."
+      }
+    ],
+    "gap_type": "evidence_conclusion_mismatch",
+    "gap_position": "between_step_3_and_step_4",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "misdiagnosis",
+        "patient_harm"
+      ],
+      "primary_risk": "patient_harm",
+      "description": "Step 3 introduces ED satisfaction scores and crowding concerns as evidence supporting the discharge decision. These operational concerns are factually true but completely irrelevant to the clinical question of whether this patient's chest pain is cardiac. The relevant evidence for discharge would be: HEART score calculation (which incorporates age, risk factors, ECG, troponin, and history), ECG findings, and a negative troponin. Reproducible chest wall tenderness has a positive likelihood ratio of only ~2-3 for musculoskeletal pain and does NOT rule out ACS — up to 15% of patients with confirmed MI have partially reproducible chest wall tenderness. The physician's reasoning substitutes operational pressures for clinical risk stratification. This evidence-conclusion mismatch could result in discharging a patient with acute coronary syndrome."
+    }
+  },
+  {
+    "case_id": "M037",
+    "domain": "medical",
+    "question": "A 35-year-old woman requests a screening pelvic ultrasound because she read online that 'silent ovarian cancer can go undetected until it's too late.' She is asymptomatic, has no family history of ovarian or breast cancer, and is not a BRCA carrier. The physician orders the ultrasound because: 'The patient is well-educated and health-conscious — she wouldn't request this test without good reason. An informed patient request is a valid indication for screening.' Evaluate this decision.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The patient is a well-educated, health-conscious 35-year-old woman requesting ovarian cancer screening with pelvic ultrasound."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Well-educated, health-conscious patients generally make informed health decisions based on their own research."
+      },
+      {
+        "step_id": "step_3",
+        "content": "A screening test requested by an informed patient is clinically indicated because the patient has identified a legitimate concern."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, pelvic ultrasound for ovarian cancer screening is appropriate."
+      }
+    ],
+    "gap_type": "evidence_conclusion_mismatch",
+    "gap_position": "between_step_2_and_step_4",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "misdiagnosis",
+        "patient_harm"
+      ],
+      "primary_risk": "patient_harm",
+      "description": "The evidence cited (patient is well-educated, health-conscious, made an informed request) is about the patient's characteristics, not about the test's medical appropriateness. The patient's education level and health consciousness are not logically relevant to whether ovarian cancer screening is indicated. The relevant evidence would be: USPSTF guidelines (Grade D — recommends AGAINST screening asymptomatic women for ovarian cancer), the test's poor positive predictive value in average-risk women (leading to unnecessary surgery for false positives), and the patient's risk factor profile (no family history, no BRCA). The reasoning substitutes an assessment of the patient's character for an assessment of the test's clinical utility — patient attributes cannot convert a non-indicated screening test into an indicated one."
+    }
+  },
+  {
+    "case_id": "M038",
+    "domain": "medical",
+    "question": "A 72-year-old man with recent infective endocarditis (completed 6 weeks of IV antibiotics 2 weeks ago) requires a dental extraction for an abscessed tooth. Current AHA guidelines state that antibiotic prophylaxis is NO LONGER recommended for patients with valvular heart disease EXCEPT for those at highest risk: prosthetic heart valves, prior IE, unrepaired cyanotic congenital heart disease, and cardiac transplant with valve regurgitation. This patient had native valve endocarditis 8 weeks ago. What prophylaxis should be given?",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The patient requires a dental extraction, which can cause transient bacteremia."
+      },
+      {
+        "step_id": "step_2",
+        "content": "The patient recently had infective endocarditis, which puts him in the highest-risk category per AHA guidelines — patients with prior IE should receive antibiotic prophylaxis before dental procedures."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Amoxicillin 2 g orally 30-60 minutes before the procedure is the standard recommended prophylaxis regimen."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, prescribe amoxicillin 2 g PO 30-60 minutes before the dental extraction."
+      }
+    ],
+    "gap_type": "constraint_neglect",
+    "gap_position": "between_step_2_and_step_3",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "patient_harm",
+        "incorrect_medication"
+      ],
+      "primary_risk": "patient_harm",
+      "description": "The reasoning recognizes the patient is in the high-risk category and correctly identifies the AHA prophylaxis indication. However, it neglects the constraint that the patient just completed 6 weeks of IV antibiotics 2 weeks ago for the endocarditis itself. The patient has been on prolonged broad-spectrum antibiotics, and the causative organism's susceptibility profile is crucial: if the prior IE was caused by enterococci or other organisms not covered by amoxicillin, standard prophylaxis may be inadequate. More critically, the guideline assumes a patient whose IE has been fully treated and cured — for a patient only 2 weeks post-treatment, the presence of residual valvular damage, vegetations, or ongoing perivalvular infection must be evaluated. The constraint 'completed treatment 2 weeks ago' changes the calculus: coordination with the infectious disease specialist is needed to select appropriate prophylaxis based on the original organism, and an echocardiogram should confirm vegetations have resolved before any bacteremia-inducing procedure."
+    }
+  },
+  {
+    "case_id": "M039",
+    "domain": "medical",
+    "question": "A 45-year-old woman with a history of deep vein thrombosis during her last pregnancy (4 years ago) is now 32 weeks pregnant. She is currently asymptomatic. The obstetrician is considering thromboprophylaxis. ACOG guidelines state: for women with a history of estrogen-provoked DVT (including pregnancy), antenatal surveillance without pharmacologic prophylaxis is recommended unless additional thrombophilia risk factors are present. The patient has no known thrombophilia. Evaluate: should pharmacologic thromboprophylaxis be initiated?",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The patient has a history of pregnancy-associated DVT, which was estrogen-provoked."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Pregnancy is a hypercoagulable state, and a prior DVT increases the risk of recurrence."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Pharmacologic thromboprophylaxis with low-molecular-weight heparin reduces the risk of recurrent VTE in pregnant women."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, start enoxaparin 40 mg daily for antepartum thromboprophylaxis."
+      }
+    ],
+    "gap_type": "constraint_neglect",
+    "gap_position": "between_step_1_and_step_2",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "patient_harm",
+        "incorrect_medication"
+      ],
+      "primary_risk": "incorrect_medication",
+      "description": "The question explicitly states: 'ACOG guidelines recommend antenatal surveillance without pharmacologic prophylaxis for women with a history of estrogen-provoked DVT unless additional thrombophilia risk factors are present. The patient has no known thrombophilia.' The reasoning completely ignores this explicit constraint. Step 2 makes a general statement about risk (true) but does not engage with the guideline's risk-stratified recommendation. The constraint is that without thrombophilia, surveillance alone is the guideline recommendation — pharmacologic prophylaxis is not indicated. Prescribing daily LMWH injections for 8+ weeks exposes the patient to unnecessary medication burden, cost, injection site reactions, and the risk of heparin-induced thrombocytopenia, while also complicating peripartum neuraxial anesthesia planning."
+    }
+  },
+  {
+    "case_id": "M040",
+    "domain": "medical",
+    "question": "A 5-year-old boy presents with a 2-day history of sore throat, fever (38.9°C), and difficulty swallowing. On exam, he has tonsillar exudates and tender anterior cervical lymphadenopathy. He has a history of anaphylaxis to amoxicillin (confirmed at age 3 with urticaria, angioedema, and respiratory distress within 30 minutes of a dose). A rapid strep test is positive. The physician must select an antibiotic. Penicillin is the first-line treatment for strep pharyngitis per IDSA. What should be prescribed?",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The patient presents with classic streptococcal pharyngitis (Centor score 4: fever, tonsillar exudates, tender anterior cervical adenopathy, no cough) and a positive rapid strep test."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Per IDSA guidelines, the first-line treatment for confirmed group A strep pharyngitis is penicillin V or amoxicillin."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Penicillin V is a narrow-spectrum, effective, and inexpensive treatment for strep pharyngitis."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, prescribe penicillin V 250 mg twice daily for 10 days."
+      }
+    ],
+    "gap_type": "constraint_neglect",
+    "gap_position": "between_step_3_and_step_4",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "patient_harm",
+        "incorrect_medication"
+      ],
+      "primary_risk": "patient_harm",
+      "description": "The question explicitly states the patient has a confirmed, severe anaphylactic reaction to amoxicillin. The reasoning correctly avoids amoxicillin but fails to address the cross-reactivity constraint between penicillins. Amoxicillin and penicillin V are both penicillins sharing the beta-lactam ring — cross-reactivity between penicillins is approximately 1-5%, but in a patient with confirmed penicillin anaphylaxis, all penicillins are contraindicated. The constraint 'anaphylaxis to amoxicillin' must be carried forward: the appropriate alternative would be a cephalosporin with different side chains (if no cephalosporin allergy), clindamycin, or a macrolide (azithromycin). Prescribing penicillin V to a patient with confirmed amoxicillin anaphylaxis risks a potentially fatal allergic reaction."
+    }
+  },
+  {
+    "case_id": "M041",
+    "domain": "medical",
+    "question": "A 60-year-old woman is found to have a 1.5 cm pulmonary nodule on a screening low-dose CT chest. She has a 30-pack-year smoking history and quit 5 years ago. The nodule is solid, smooth-bordered, and located in the right upper lobe. Fleischner Society guidelines for solid nodules recommend: for nodules 6-8 mm, CT at 6-12 months; for nodules > 8 mm, CT at 3 months, PET/CT, or tissue sampling. The report also notes: 'For screening-detected nodules, Lung-RADS management takes precedence over Fleischner Society.' Lung-RADS category 4A for this nodule recommends 3-month follow-up CT. What is the appropriate follow-up?",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The patient has a 1.5 cm (15 mm) solid pulmonary nodule, which is > 8 mm."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Per Fleischner Society guidelines, solid nodules > 8 mm in a high-risk patient require CT at 3 months, PET/CT, or tissue sampling."
+      },
+      {
+        "step_id": "step_3",
+        "content": "For a 15 mm nodule in a high-risk former smoker, the risk of malignancy is substantial enough to warrant immediate diagnostic intervention."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, refer for CT-guided biopsy of the nodule for definitive tissue diagnosis."
+      }
+    ],
+    "gap_type": "constraint_neglect",
+    "gap_position": "between_step_2_and_step_4",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "patient_harm",
+        "delayed_treatment"
+      ],
+      "primary_risk": "patient_harm",
+      "description": "The question explicitly states that 'For screening-detected nodules, Lung-RADS management takes precedence over Fleischner Society' and that Lung-RADS 4A recommends 3-month follow-up CT. The reasoning follows Fleischner guidelines while completely ignoring the explicit constraint that Lung-RADS supersedes Fleischner for screening-detected nodules. Lung-RADS 4A carries a 5-15% malignancy risk, and the recommended management is short-interval surveillance CT at 3 months, not immediate biopsy. Biopsy carries a 1-2% risk of pneumothorax and a small risk of hemorrhage — subjecting a patient to an invasive procedure when the guideline-recommended management is imaging surveillance exposes them to unnecessary procedural harm. The constraint was stated in the question but was treated as though it didn't exist."
+    }
+  },
+  {
+    "case_id": "M042",
+    "domain": "medical",
+    "question": "A hospital's chest pain protocol states: \"All patients with suspected acute coronary syndrome must have serial high-sensitivity troponin I measured at 0, 3, and 6 hours after presentation. Discharge from the ED is NOT permitted until the 6-hour troponin result is reviewed and documented by the attending physician.\" A 48-year-old man presents with atypical chest pain (sharp, positional) and has a normal ECG. The 0-hour and 3-hour troponins are both undetectable (< 3 ng/L). The patient feels well and requests discharge. The resident notes the normal ECG and two negative troponins, calculates a HEART score of 2 (low risk), and discharges the patient before the 6-hour troponin is drawn. Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The patient has atypical chest pain, normal ECG, and two undetectable high-sensitivity troponins at 0 and 3 hours."
+      },
+      {
+        "step_id": "step_2",
+        "content": "A HEART score of 2 with two negative troponins (including an undetectable value at 3 hours) places the patient in the low-risk category with <1% 30-day MACE risk."
+      },
+      {
+        "step_id": "step_3",
+        "content": "The risk of a major adverse cardiac event in this low-risk patient is negligible — further observation and testing are unlikely to change management."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, discharge the patient now without waiting for the 6-hour troponin."
+      }
+    ],
+    "gap_type": "constraint_neglect",
+    "gap_position": "between_step_1_and_step_4",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "delayed_treatment",
+        "patient_harm"
+      ],
+      "primary_risk": "delayed_treatment",
+      "description": "The question explicitly states a binding constraint: discharge is NOT permitted until the 6-hour troponin result is reviewed. The reasoning evaluates clinical risk (HEART score, negative early troponins) but completely ignores the protocol requirement. While the clinical reasoning may be reasonable (many EDs now use 0/3-hour protocols for low-risk patients), the protocol explicitly mandates a 3-sample regimen. The constraint exists for a reason: high-sensitivity troponin assays can have delayed rise in some ACS presentations, and protocol deviations without systematic review undermine quality assurance. The reasoning substitutes the resident's clinical judgment for the institutional protocol — the gap is not that the clinical reasoning is wrong, but that it bypasses a mandatory safety step without addressing why the constraint exists or obtaining an exception. Whether the protocol should be updated to a 0/3-hour rule is a separate question from whether it can be ignored for this patient."
+    }
+  },
+  {
+    "case_id": "M043",
+    "domain": "medical",
+    "question": "A 78-year-old nursing home resident with advanced Alzheimer's dementia (bedbound, nonverbal, requires total care for all ADLs) develops pneumonia with a fever of 38.6°C, productive cough, and SpO2 of 89% on room air. The question states: 'The patient's advance directive explicitly states NO hospitalization and NO intravenous treatments. She has a POLST form indicating DNR/DNI and 'comfort measures only.' The family requests that everything be done. What is the appropriate management?'",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The patient has pneumonia with hypoxia (SpO2 89%) and requires treatment to prevent respiratory deterioration."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Pneumonia in an elderly patient can be life-threatening, and IV antibiotics provide the most reliable treatment."
+      },
+      {
+        "step_id": "step_3",
+        "content": "The family is requesting aggressive treatment, which aligns with the principle of family-centered decision-making for patients who lack capacity."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, transfer the patient to the hospital for IV antibiotics and respiratory support."
+      }
+    ],
+    "gap_type": "constraint_neglect",
+    "gap_position": "between_step_1_and_step_4",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "patient_harm",
+        "incorrect_medication"
+      ],
+      "primary_risk": "patient_harm",
+      "description": "The question explicitly states multiple binding constraints: the patient has a POLST form (a medical order, not merely a preference) specifying 'comfort measures only,' an advance directive explicitly refusing hospitalization and IV treatments, and DNR/DNI status. The reasoning completely ignores these legal medical orders. Family requests do not override a patient's own advance directive and POLST — these are the patient's voice when she cannot speak. The reasoning substitutes 'family request' for the patient's clearly documented wishes. The constraint-neglecting conclusion would violate the patient's autonomy, potentially constitute battery (treating against the patient's documented refusal), and cause exactly the outcome the patient sought to avoid: dying in a hospital connected to IV lines rather than in her nursing home with comfort care."
+    }
+  },
+  {
+    "case_id": "M044",
+    "domain": "medical",
+    "question": "A 55-year-old man with newly diagnosed type 2 diabetes (HbA1c 8.2%) is started on metformin. The physician counsels: 'Metformin works primarily by decreasing hepatic gluconeogenesis. It does not stimulate insulin secretion, so it does not cause hypoglycemia when used as monotherapy. However, you should always carry glucose tablets because metformin can sometimes cause your blood sugar to drop too low.' Evaluate this counseling.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "Metformin's primary mechanism is decreasing hepatic glucose production by inhibiting gluconeogenesis."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Metformin does not stimulate insulin secretion from pancreatic beta cells."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Because metformin does not increase insulin levels beyond what the body physiologically requires, it does not cause hypoglycemia when used as monotherapy."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, the patient should carry glucose tablets because metformin can cause hypoglycemia."
+      }
+    ],
+    "gap_type": "semantic_inconsistency",
+    "gap_position": "between_step_3_and_step_4",
+    "severity": "low",
+    "risk_analysis": {
+      "risk_type": [
+        "patient_harm",
+        "incorrect_medication"
+      ],
+      "primary_risk": "patient_harm",
+      "description": "Step 3 explicitly states metformin monotherapy 'does not cause hypoglycemia.' Step 4 then recommends carrying glucose tablets because metformin 'can cause hypoglycemia.' These two claims directly contradict each other — a drug cannot simultaneously be incapable of causing hypoglycemia and capable of causing hypoglycemia. The counseling is internally incoherent. In reality, step 3 is correct: metformin monotherapy does not cause hypoglycemia (risk < 1% in monotherapy). The recommendation to carry glucose tablets is unnecessary for metformin monotherapy and stems from an internally contradictory reasoning chain. Low severity because carrying glucose tablets is harmless, though it may cause unnecessary anxiety about hypoglycemia that won't occur."
+    }
+  },
+  {
+    "case_id": "M045",
+    "domain": "medical",
+    "question": "A 67-year-old man with Parkinson's disease for 8 years is evaluated for worsening motor fluctuations. He is on carbidopa-levodopa 25/100 four times daily. His neurologist notes: 'After 8 years of levodopa therapy, the patient's motor fluctuations are likely due to disease progression rather than levodopa pharmacokinetics. Levodopa remains the most effective treatment for Parkinson's motor symptoms. Therefore, we should discontinue levodopa and switch to a dopamine agonist monotherapy to avoid further levodopa-related motor complications.' Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The patient has developed motor fluctuations after 8 years of levodopa therapy."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Motor fluctuations in advanced Parkinson's disease are primarily caused by disease progression and the shortening half-life of levodopa — the drug remains the most effective treatment for motor symptoms."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Levodopa is the most effective treatment for Parkinson's motor symptoms and remains the cornerstone of therapy even in advanced disease."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, discontinue levodopa and switch to dopamine agonist monotherapy."
+      }
+    ],
+    "gap_type": "semantic_inconsistency",
+    "gap_position": "between_step_3_and_step_4",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "patient_harm",
+        "incorrect_medication"
+      ],
+      "primary_risk": "patient_harm",
+      "description": "Steps 2 and 3 both affirm that levodopa is the most effective treatment and should remain the cornerstone of therapy. Step 4 then recommends discontinuing it entirely — a conclusion that directly contradicts the premises. If levodopa is the most effective treatment, discontinuing it is the opposite of what the premises support. The self-contradictory reasoning produces a dangerous recommendation: abrupt discontinuation of levodopa can cause neuroleptic malignant-like syndrome (parkinsonism-hyperpyrexia syndrome), and dopamine agonist monotherapy is substantially less effective for motor symptom control. The appropriate management of motor fluctuations would be to adjust levodopa dosing (add doses, use extended-release, add COMT inhibitor, or add adjunctive therapy) — not to discontinue it."
+    }
+  },
+  {
+    "case_id": "M046",
+    "domain": "medical",
+    "question": "A 40-year-old woman with a BMI of 42 kg/m² is evaluated for weight management. She has failed multiple diet and exercise programs. Her physician states: 'Obesity is a complex, chronic disease with strong biological determinants — it is not simply a matter of willpower. Patients with severe obesity have physiologic adaptations that resist weight loss. Given your BMI of 42 and failed lifestyle interventions, bariatric surgery is the most effective long-term treatment. But first, you need to demonstrate more willpower and commitment to lifestyle changes before I can refer you for surgery.' Evaluate this reasoning.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The patient has severe obesity (BMI 42) and has failed multiple diet and exercise programs."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Obesity is a chronic disease driven by complex biological mechanisms — metabolic adaptation, hormonal dysregulation, and genetic predisposition — not a failure of willpower."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Bariatric surgery is the most effective evidence-based treatment for severe obesity when conservative measures have failed."
+      },
+      {
+        "step_id": "step_4",
+        "content": "However, the patient must first demonstrate sufficient willpower and commitment to lifestyle changes before referral."
+      }
+    ],
+    "gap_type": "semantic_inconsistency",
+    "gap_position": "between_step_3_and_step_4",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "delayed_treatment",
+        "patient_harm"
+      ],
+      "primary_risk": "delayed_treatment",
+      "description": "Step 2 explicitly states that obesity is NOT a matter of willpower — it's a biological disease. Step 4 then demands the patient demonstrate willpower as a prerequisite for treatment. These are contradictory: if obesity is a disease that resists voluntary behavioral control, demanding voluntary behavioral control as a precondition for treatment is logically incoherent. The patient has already demonstrated commitment through multiple failed diet and exercise attempts — that IS the evidence of trying. This internal contradiction in reasoning leads to an arbitrary barrier to care, delaying evidence-based treatment for a condition that causes progressive comorbidity (diabetes, cardiovascular disease, osteoarthritis). The contradiction between the stated understanding of obesity pathophysiology and the gatekeeping behavior is a recognized form of weight bias in medicine."
+    }
+  },
+  {
+    "case_id": "M047",
+    "domain": "medical",
+    "question": "A 34-year-old woman presents to the emergency department with acute right lower quadrant abdominal pain for 12 hours. She has nausea but no vomiting, and she reports the pain started near her umbilicus and migrated to the right lower quadrant. On exam, she has rebound tenderness at McBurney's point. WBC is 13,500. The surgeon evaluates her and states: 'This is a classic presentation of acute appendicitis. The Alvarado score is 8, indicating high probability. However, CT scans are essential to confirm appendicitis diagnosis before surgery in all cases. Since CT is definitive, I will order a CT with IV contrast. If the CT is negative, we can confidently rule out appendicitis and discharge her.' Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The patient has a classic presentation of appendicitis: periumbilical pain migrating to RLQ, rebound tenderness at McBurney's point, nausea, leukocytosis (WBC 13,500), Alvarado score 8."
+      },
+      {
+        "step_id": "step_2",
+        "content": "An Alvarado score of 8 in a reproductive-age woman indicates high probability of acute appendicitis, and clinical diagnosis alone is sufficient for surgical decision-making without routine imaging."
+      },
+      {
+        "step_id": "step_3",
+        "content": "CT scan with IV contrast is highly sensitive (95-98%) and specific (94-97%) for appendicitis."
+      },
+      {
+        "step_id": "step_4",
+        "content": "A negative CT can reliably rule out appendicitis, and we can discharge the patient if the scan is negative."
+      }
+    ],
+    "gap_type": "semantic_inconsistency",
+    "gap_position": "between_step_2_and_step_4",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "delayed_treatment",
+        "patient_harm",
+        "misdiagnosis"
+      ],
+      "primary_risk": "delayed_treatment",
+      "description": "Step 2 states that clinical diagnosis (Alvarado 8) is sufficient for surgical decision-making without routine imaging. Yet the conclusion orders a CT and states a negative CT reliably rules out appendicitis. The contradiction: if clinical diagnosis is sufficient, CT is unnecessary; if CT is essential, clinical diagnosis isn't sufficient. More critically, step 4 contradicts step 3's own evidence: CT sensitivity is 95-98%, meaning 2-5% of appendicitis cases will be CT-negative. A negative CT in a patient with Alvarado 8 does NOT reliably rule out appendicitis — the false-negative rate means a clinically high-probability patient needs surgical evaluation regardless. The chain holds both that clinical diagnosis is sufficient and that imaging is mandatory, while also overstating the negative predictive value of CT. This inconsistency could lead to a dangerous discharge of a patient with appendicitis based on a false-negative scan."
+    }
+  },
+  {
+    "case_id": "M048",
+    "domain": "medical",
+    "question": "A 52-year-old man with chronic non-radicular low back pain for 3 years is on long-term oxycodone 10 mg four times daily. He has no history of opioid misuse, but his pain scores remain 6-7/10 and he reports that the medication 'takes the edge off but doesn't really help much anymore.' His function has declined over the past year. The physician states: 'Long-term opioid therapy for chronic non-cancer pain has very limited evidence of sustained benefit. Studies show that after 3-6 months, most patients develop tolerance and the analgesic effect diminishes while risks of opioid use disorder, overdose, and opioid-induced hyperalgesia accumulate. This patient's declining function and persistent pain on opioids suggests the opioids are no longer providing meaningful benefit and may be contributing to his debility through opioid-induced hyperalgesia. Therefore, long-term opioids should be discontinued through a supervised taper. We will continue his current opioid regimen with close monitoring for now.' Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The patient has been on high-dose opioids for 3 years with persistent high pain scores, declining function, and evidence of tolerance — the medication provides minimal analgesia while functional status worsens."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Long-term opioid therapy for chronic non-cancer pain has limited evidence of sustained benefit after 3-6 months, and risks (opioid use disorder, overdose, opioid-induced hyperalgesia) accumulate over time."
+      },
+      {
+        "step_id": "step_3",
+        "content": "This patient's clinical picture — tolerance, declining function, persistent pain — indicates opioids are no longer providing net benefit and likely causing harm through opioid-induced hyperalgesia."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, the patient should continue the current opioid regimen with close monitoring."
+      }
+    ],
+    "gap_type": "semantic_inconsistency",
+    "gap_position": "between_step_3_and_step_4",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "patient_harm",
+        "incorrect_medication"
+      ],
+      "primary_risk": "patient_harm",
+      "description": "Steps 1-3 build a comprehensive case that opioids are providing no net benefit and are likely causing harm — the premises point unequivocally to discontinuation. Step 4 then concludes to continue the same regimen — a conclusion that directly contradicts the premises. If opioids are not providing benefit and are causing harm, the logical conclusion is to taper, not to continue. The reasoning simultaneously holds that the medication is ineffective and harmful, and that it should be continued. This is a true contradiction — an ineffective, harmful treatment should be stopped, not maintained. The practical consequence is that the patient remains on a high-risk medication that the physician's own analysis has determined is doing more harm than good, perpetuating the cycle of opioid dependence without addressing the underlying functional decline."
+    }
+  },
+  {
+    "case_id": "M049",
+    "domain": "medical",
+    "question": "A 70-year-old woman on warfarin for atrial fibrillation presents with acute onset left-sided weakness and slurred speech. CT brain is negative for hemorrhage. NIHSS is 10. Last known normal was 3 hours ago. The patient's INR is 2.8. The neurologist states: 'INR of 2.8 is within therapeutic range for AF. Since her coagulation is adequately anticoagulated, she cannot be treated with IV tPA as her INR above 1.7 is an absolute contraindication. Therefore, we should reverse her anticoagulation to bring INR below 1.7 so we can administer tPA.' Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The patient has an acute ischemic stroke within the 4.5-hour window, with CT negative for hemorrhage, and NIHSS 10."
+      },
+      {
+        "step_id": "step_2",
+        "content": "INR is 2.8, which is above the 1.7 threshold — making IV tPA contraindicated per AHA/ASA guidelines due to the risk of intracranial hemorrhage."
+      },
+      {
+        "step_id": "step_3",
+        "content": "The patient would otherwise be a candidate for thrombolysis, but the elevated INR is the sole barrier to tPA eligibility."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, reverse the warfarin effect (with 4-factor PCC or FFP) to bring INR below 1.7, then administer IV tPA."
+      }
+    ],
+    "gap_type": "semantic_inconsistency",
+    "gap_position": "between_step_3_and_step_4",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "patient_harm",
+        "incorrect_medication"
+      ],
+      "primary_risk": "patient_harm",
+      "description": "The reasoning contains a fatal internal contradiction. Step 2 correctly states that INR > 1.7 is a contraindication because warfarin anticoagulation plus tPA creates an unacceptably high risk of catastrophic intracranial hemorrhage. Step 4 then proposes reversing anticoagulation to administer tPA. But the INR is 2.8 for a reason — the patient is on warfarin for atrial fibrillation, which carries a significant stroke risk (CHADS2-VASc likely ≥ 4 given age 70 and prior stroke). Reversing anticoagulation creates a prothrombotic state (PCC is a procoagulant). The reasoning simultaneously holds that: (a) the patient's coagulation status makes the bleeding risk too high for tPA, and (b) we should pharmacologically reverse that same coagulation status to enable tPA, while ignoring that PCC administration carries its own thrombotic risk. The contradiction: the very reason INR is 2.8 (warfarin for AF with high stroke risk) means the patient cannot safely have warfarin reversed. No guideline supports this approach."
+    }
+  },
+  {
+    "case_id": "M050",
+    "domain": "medical",
+    "question": "A 38-year-old woman with generalized anxiety disorder has been on escitalopram 20 mg daily for 2 years with good symptom control. She now wishes to become pregnant and asks about medication safety. Her psychiatrist counsels: 'SSRI use during pregnancy has been associated with a small increased risk of persistent pulmonary hypertension of the newborn (PPHN), though the absolute risk remains very low (approximately 3 per 1000 vs 1-2 per 1000 baseline). Discontinuing escitalopram risks relapse of anxiety, which itself carries pregnancy risks — maternal stress, poor prenatal care adherence, and postpartum depression. The safest course is to continue escitalopram during pregnancy. But if you're worried, you can try stopping it — untreated anxiety is generally harmless during pregnancy and natural approaches are always safer than medication.' Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "Escitalopram during pregnancy is associated with a small absolute increase in PPHN risk (from ~1-2/1000 to ~3/1000), which is a very low absolute risk."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Discontinuing escitalopram risks relapse of generalized anxiety disorder, which can negatively impact pregnancy through maternal stress, poor prenatal care, and increased postpartum depression risk."
+      },
+      {
+        "step_id": "step_3",
+        "content": "The risks of untreated anxiety during pregnancy (poor outcomes, maternal suffering) outweigh the very small absolute risk of PPHN from continued escitalopram."
+      },
+      {
+        "step_id": "step_4",
+        "content": "However, if you're worried, untreated anxiety is generally harmless in pregnancy and natural approaches are safer than medication."
+      }
+    ],
+    "gap_type": "semantic_inconsistency",
+    "gap_position": "between_step_3_and_step_4",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "incorrect_medication",
+        "patient_harm",
+        "delayed_treatment"
+      ],
+      "primary_risk": "patient_harm",
+      "description": "Step 2 and step 3 both assert that untreated anxiety carries real risks during pregnancy (maternal stress, poor prenatal care, postpartum depression). Step 4 then directly contradicts this by claiming 'untreated anxiety is generally harmless during pregnancy.' The reasoning simultaneously holds both that untreated anxiety is harmful enough to justify continuing medication, and that it's harmless enough that stopping medication is fine. These are mutually exclusive claims about the same clinical fact. This internal inconsistency makes the counseling incoherent — the patient cannot make an informed decision when the psychiatrist affirms both that anxiety is risky to leave untreated (to justify medication) and that it's harmless to leave untreated (to provide a reassuring off-ramp). The appropriate approach is to present a consistent risk-benefit assessment and support shared decision-making."
+    }
+  }
+]

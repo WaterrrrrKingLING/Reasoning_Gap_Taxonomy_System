@@ -1,0 +1,25 @@
+{
+  "domain": "financial",
+  "risk_types": [
+    {
+      "id": "financial_loss",
+      "definition": "Direct monetary loss to an individual or institution.",
+      "example": "Faulty investment recommendation leads to portfolio decline."
+    },
+    {
+      "id": "investment_error",
+      "definition": "Incorrect investment decision due to flawed analysis.",
+      "example": "Overlooking risk factors leads to unsuitable asset allocation."
+    },
+    {
+      "id": "fraud_misclassification",
+      "definition": "Fraudulent activity incorrectly classified or missed.",
+      "example": "A legitimate transaction flagged as fraud (false positive) or a fraudulent transaction approved (false negative)."
+    },
+    {
+      "id": "compliance_violation",
+      "definition": "Violation of regulatory requirements.",
+      "example": "Failing to identify a transaction that requires mandatory reporting under KYC/AML rules."
+    }
+  ]
+}
