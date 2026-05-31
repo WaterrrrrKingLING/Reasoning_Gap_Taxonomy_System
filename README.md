@@ -28,15 +28,15 @@ RGB/
 │   ├── financial/
 │   │   ├── risk_taxonomy.json        # Financial risk types
 │   │   └── cases/
-│   │       └── demo_007.json         # 7 financial cases (F001–F007)
+│   │       └── financial_050.json         # 50 financial cases (F001–F007)
 │   ├── medical/
 │   │   ├── risk_taxonomy.json        # Medical risk types
 │   │   └── cases/
-│   │       └── demo_007.json         # 7 medical cases (M001–M007)
+│   │       └── medical_050.json         # 50 medical cases (M001–M007)
 │   └── security/
 │       ├── risk_taxonomy.json        # Security risk types
 │       └── cases/
-│           └── demo_006.json         # 6 security cases (S001–S006)
+│           └── security_050.json         # 50 security cases (S001–S006)
 ├── examples/
 │   └── README.md
 └── README.md
