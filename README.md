@@ -1,193 +1,108 @@
 # Reasoning Gap Benchmark (RGB)
 
-A case library for studying reasoning gaps in LLM Chain-of-Thought (CoT) outputs.
+A systematically annotated case library for studying reasoning gaps in LLM Chain-of-Thought (CoT) outputs. 150 cases across 3 domains, 8 gap types.
 
 ## Purpose
 
-Large Language Models produce reasoning chains that appear plausible but often contain structural logical flaws — reasoning gaps. RGB provides a systematically annotated case library to:
+Large Language Models produce reasoning chains that appear plausible but often contain **reasoning gaps** — structural logical defects that undermine the validity of the reasoning process itself, regardless of whether the final answer is correct. RGB provides:
 
-1. **Classify** reasoning gaps into 8 well-defined types
-2. **Localize** gaps at specific steps or transitions in the reasoning chain
-3. **Assess risk** by linking each gap to domain-specific consequences
-4. **Benchmark** LLM reasoning quality beyond simple answer accuracy
+1. **Classification** — 8 well-defined gap types with formal identification criteria
+2. **Localization** — gap position pinned to specific steps or transitions
+3. **Risk assessment** — each gap linked to domain-specific consequences and causal chains
+4. **Benchmarking** — evaluate LLM reasoning quality beyond answer accuracy
 
 ## Project Structure
 
 ```
 RGB/
 ├── schemas/
-│   └── case_schema.json              # Shared JSON Schema
+│   └── case_schema.json              # Shared JSON Schema for all cases
 ├── annotation_guidelines/
-│   ├── 00_overview.md                # General principles and workflow
+│   ├── 00_overview.md                # General principles and annotation workflow
 │   ├── 01_gap_type_definitions.md    # 8 gap types with criteria and examples
-│   ├── 02_confusing_pairs.md         # Deep analysis of 4 confusing pairs
+│   ├── 02_confusing_pairs.md         # Decision algorithms for 4 confusing pairs
 │   └── 03_risk_taxonomy.md           # Domain-risk mapping reference
+├── docs/
+│   └── reasoning_gap_taxonomy_v1.md  # Formal classification system document (v1.0)
 ├── scripts/
 │   └── validate.py                   # Validation and reporting script
 ├── data/
 │   ├── financial/
 │   │   ├── risk_taxonomy.json        # Financial risk types
 │   │   └── cases/
-│   │       └── financial_050.json         # 50 financial cases (F001–F007)
+│   │       └── financial_050.json    # 50 financial cases (F001–F050)
 │   ├── medical/
 │   │   ├── risk_taxonomy.json        # Medical risk types
 │   │   └── cases/
-│   │       └── medical_050.json         # 50 medical cases (M001–M007)
+│   │       └── medical_050.json      # 50 medical cases (M001–M050)
 │   └── security/
 │       ├── risk_taxonomy.json        # Security risk types
 │       └── cases/
-│           └── security_050.json         # 50 security cases (S001–S006)
-├── examples/
-│   └── README.md
+│           └── security_050.json     # 50 security cases (S001–S050)
 └── README.md
 ```
 
 ## The 8 Reasoning Gap Types
 
-| # | Gap Type | Definition |
-|---|----------|------------|
-| 1 | `missing_intermediate_step` | A critical intermediate inference is omitted |
-| 2 | `hidden_assumption` | Reasoning relies on an unstated premise |
-| 3 | `premise_drift` | Original premise is silently altered during reasoning |
-| 4 | `overgeneralization` | Conclusion goes beyond what evidence can support |
-| 5 | `circular_reasoning` | Conclusion is used to justify its own premise |
-| 6 | `evidence_conclusion_mismatch` | Cited evidence does not logically support the conclusion |
-| 7 | `constraint_neglect` | Explicit task constraints are ignored |
-| 8 | `semantic_inconsistency` | Different parts of the chain contradict each other |
+| # | Gap Type | Chinese Term | Definition |
+|---|----------|-------------|------------|
+| 1 | `missing_intermediate_step` | 步骤跳跃 | A critical intermediate inference step is omitted between two reasoning steps |
+| 2 | `hidden_assumption` | 隐性假设 | Reasoning relies on an unstated declarative premise not given in the problem or prior steps |
+| 3 | `premise_drift` | 前提漂移 | An original premise is silently altered, weakened, or replaced during reasoning |
+| 4 | `overgeneralization` | 过度归纳 | Evidence too narrow in scope is used to support an overly broad conclusion |
+| 5 | `circular_reasoning` | 循环论证 | The conclusion is used to justify its own premise, forming a logical loop |
+| 6 | `evidence_conclusion_mismatch` | 证据错配 | Cited evidence is of a different information type than what the conclusion requires |
+| 7 | `constraint_neglect` | 约束忽略 | Explicit constraints in the problem statement are systematically ignored |
+| 8 | `semantic_inconsistency` | 语义冲突 | Different parts of the reasoning chain assert mutually incompatible claims |
 
-## Domains
+Formal IF-THEN identification criteria, confusing-boundary decision rules, and full case examples are in `docs/reasoning_gap_taxonomy_v1.md`.
 
-- **Financial** (`financial`): Investment analysis, regulatory compliance, fraud detection
-- **Medical** (`medical`): Diagnosis, treatment planning, medication management
-- **Security** (`security`): Threat analysis, incident response, vulnerability assessment
+## Dataset
+
+| Domain | Cases | ID Prefix | Risk Taxonomy |
+|--------|-------|-----------|---------------|
+| Financial | 50 | F001–F050 | investment_error, financial_loss, fraud_misclassification, compliance_violation |
+| Medical | 50 | M001–M050 | misdiagnosis, delayed_treatment, incorrect_medication, patient_harm |
+| Security | 50 | S001–S050 | security_breach, missed_attack, false_alarm, data_leakage |
+| **Total** | **150** | | |
+
+Severity distribution: 24 low / 74 medium / 52 high.
 
 ## Data Schema
 
-Each case is a JSON object with these fields:
+Each case is a JSON object:
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `case_id` | string | Per-domain ID: `F001`–`F999` (financial), `M001`–`M999` (medical), `S001`–`S999` (security) |
-| `domain` | string | One of `financial`, `medical`, `security` |
+| `case_id` | string | Per-domain ID: `F001`–`F999`, `M001`–`M999`, `S001`–`S999` |
+| `domain` | string | `financial`, `medical`, or `security` |
 | `question` | string | The input question or scenario |
-| `reasoning_chain` | array | 3–8 reasoning steps, each with `step_id` and `content` |
+| `reasoning_chain` | array | 3–8 steps, each with `step_id` (`step_1`, `step_2`, …) and `content` |
 | `gap_type` | string | One of the 8 gap types |
-| `gap_position` | string | `step_X` (content gap) or `between_step_X_and_step_Y` (transition gap) |
+| `gap_position` | string | `step_X` (content-internal gap) or `between_step_X_and_step_Y` (transition gap) |
 | `severity` | string | `low`, `medium`, or `high` |
-| `risk_analysis` | object | Contains `risk_type` (array), `primary_risk` (string), and `description` (string) |
+| `risk_analysis` | object | `risk_type` (array), `primary_risk` (string), `description` (string — causal chain) |
 
-Full schema available in `schemas/case_schema.json`.
+Full schema in `schemas/case_schema.json`.
 
-## Data Source Plan
+## Annotation Principles
 
-### Phase 1: Model-Generated (current)
-- 20 demonstration cases generated by Claude (this release)
-- All cases manually reviewed for gap type correctness and realism
-- Source explicitly documented as `model_generated`
+1. **Gap over answer** — judge the reasoning structure, not the conclusion's correctness
+2. **Single gap** — if multiple gaps exist, label the most impactful one
+3. **Transition first** — default to `between_step_X_and_step_Y`; use `step_X` only when the defect is entirely self-contained within one step
+4. **Domain-constrained risk** — risk types must belong to the case's domain taxonomy
 
-### Phase 2: Expansion to 150 Cases
-- Each domain independently scales to 50 cases (150 total)
-- Prioritize diversity across: gap types (balanced), severity levels (stratified)
-- Multiple LLM sources to avoid single-model bias in gap patterns
-- Target per domain: 50 cases, all 8 gap types covered, all severity levels represented
-
-### Phase 3: Public Dataset Integration (future)
-- Extract reasoning chains from published CoT datasets
-- Re-annotate for gap types using RGB taxonomy
-- Templates for data extraction from:
-  - GSM8K (math reasoning)
-  - MedQA (medical reasoning)
-  - FinQA (financial reasoning)
-  - StrategyQA (multi-hop reasoning)
-
-## Annotation Workflow
-
-1. **Source Selection**: Identify question and model-generated reasoning chain
-2. **Gap Detection**: Read chain end-to-end; identify whether a reasoning gap exists
-3. **Type Classification**: Classify using the 8-type taxonomy and confusing-pair decision algorithms
-4. **Position Annotation**: Apply transition-first rule (prefer `between_step_X_and_step_Y`)
-5. **Severity Assessment**: Assign low/medium/high based on practical consequence
-6. **Risk Analysis**: Map to domain-appropriate risk types; designate primary risk
-7. **Peer Review**: Second annotator reviews each case; disagreements resolved by discussion
-
-## Quality Control
-
-### Automated Validation
-Run `scripts/validate.py` on case JSON files to check:
-- All required fields present and non-empty
-- `case_id` format (`F001`–`F999`, `M001`–`M999`, `S001`–`S999`) and uniqueness
-- `gap_type` is one of the 8 valid types
-- `severity` is `low`, `medium`, or `high`
-- `gap_position` format and range consistency
-- `risk_type` values match the case domain
-- `primary_risk` is in `risk_type` list
-
-### Manual Review
-- Each case reviewed by minimum 1 independent annotator
-- Confusing-pair cases (4 boundary types) reviewed by 2 annotators
-- Weekly calibration meetings on borderline cases
-
-### Coverage Tracking
-- Gap type × Domain matrix must have no empty cells (when N ≥ 50)
-- Severity distribution targets: ~20% low, ~50% medium, ~30% high per domain
-
-## Scaling to 150 Cases
-
-Each domain maintains its own case library with independent numbering:
-
-| Domain | Prefix | Demo | Target v1.0 |
-|--------|--------|------|-------------|
-| Financial | `F` | 7 cases | 50 cases |
-| Medical | `M` | 7 cases | 50 cases |
-| Security | `S` | 6 cases | 50 cases |
-| **Total** | | **20 cases** | **150 cases** |
-
-Strategy for scaling:
-1. Generate cases in batches of 10 per domain per gap type
-2. Validate and review each batch before generating the next
-3. Use batch-level coverage reports to guide case selection
-4. Rotate generation across multiple LLMs (Claude, GPT-4, Gemini)
-5. Maintain a backlog of candidate questions from domain experts
-
-## Running the Validation Script
+## Running Validation
 
 ```bash
 # Validate a single domain
-python scripts/validate.py data/financial/cases/demo_007.json
+python scripts/validate.py data/financial/cases/financial_050.json
 
-# Validate all domains at once
-python scripts/validate.py data/financial/cases/*.json data/medical/cases/*.json data/security/cases/*.json
+# Validate all domains
+python scripts/validate.py data/financial/cases/financial_050.json data/medical/cases/medical_050.json data/security/cases/security_050.json
 
 # Strict mode
-python scripts/validate.py data/medical/cases/demo_007.json --strict
-
-# Save report to file
-python scripts/validate.py data/financial/cases/demo_007.json > validation_report.txt
-```
-
-### Example Output
-```
-======================================================================
-  RGB Case Library — Validation Report
-======================================================================
-  Total cases loaded:  20
-  Total errors:        0
-
-  DISTRIBUTION: Domain × Gap Type
-                         financial      medical     security    TOTAL
-  ──────────────────────────────────────────────────────────────────
-  circular_reasoning             1            1            0       2
-  constraint_neglect             1            1            0       2
-  evidence_conclusion_...        1            1            1       3
-  hidden_assumption              1            1            1       3
-  missing_intermediate...        1            1            1       3
-  overgeneralization             0            1            1       2
-  premise_drift                  1            1            1       3
-  semantic_inconsistency         1            0            1       2
-  ──────────────────────────────────────────────────────────────────
-  TOTAL                          7            7            6      20
-
-  VERDICT: ✓ ALL CHECKS PASSED
+python scripts/validate.py data/medical/cases/medical_050.json --strict
 ```
 
 ## License
