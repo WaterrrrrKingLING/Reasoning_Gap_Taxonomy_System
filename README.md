@@ -25,7 +25,14 @@ RGB/
 ├── docs/
 │   └── reasoning_gap_taxonomy_v1.md  # Formal classification system document (v1.0)
 ├── scripts/
-│   └── validate.py                   # Validation and reporting script
+│   ├── validate.py                   # JSON schema validation and reporting
+│   └── run_verifier.py               # NLI-based gap detection entry point
+├── verifier/
+│   ├── pair_generator.py             # Reasoning chain → NLI input pairs
+│   ├── nli_engine.py                 # HuggingFace NLI model wrapper
+│   ├── gap_detector.py               # NLI results → gap type decisions + rule filtering
+│   ├── llm_judge.py                  # LLM-as-judge second-pass review (optional)
+│   └── reporter.py                   # Output formatting and summary stats
 ├── data/
 │   ├── financial/
 │   │   ├── risk_taxonomy.json        # Financial risk types
@@ -104,6 +111,64 @@ python scripts/validate.py data/financial/cases/financial_050.json data/medical/
 # Strict mode
 python scripts/validate.py data/medical/cases/medical_050.json --strict
 ```
+
+## NLI Verifier
+
+An automated gap detector using a **pair generation → NLI scoring → rule-based filtering** pipeline. Given a reasoning chain, it decomposes it into (premise, hypothesis) pairs, classifies each pair with a zero-shot pretrained NLI model, then applies rule filters to reduce false positives.
+
+### Pipeline
+
+```
+reasoning_chain → pair_generator → nli_engine → gap_detector (rule filters) → output
+                                              ↳ llm_judge (optional)
+```
+
+### Pair Types & Detection Strategy
+
+| Pair Type | Pairs | NLI Signal | Detects |
+|-----------|-------|-----------|---------|
+| Adjacent | step_i → step_i+1 | NEUTRAL | `missing_intermediate_step` |
+| Evidence | step_i → conclusion | NEUTRAL | `evidence_conclusion_mismatch` |
+| Cross | step_i → step_j (j>i+1) | CONTRADICTION | `semantic_inconsistency` |
+
+### Rule-Based Filters (gap_detector)
+
+| Rule | Purpose |
+|------|---------|
+| Per-type thresholds | ECM 0.85 / SI 0.75 / MIS 0.7 — ECM has the highest bar due to over-firing |
+| Dedup | Same position, multiple types → keep highest confidence |
+| Adjacent suppression | step_i→step_i+1 is step_jump → suppress step_i→conclusion as ECM |
+| Burst cap | Max 2 gaps per check type per case |
+
+### LLM-as-Judge (optional)
+
+When `--llm-review` is enabled, NLI-detected gaps pass through a second-stage LLM review. The LLM receives the full reasoning chain + flagged pairs and confirms or rejects each candidate. Supports Anthropic and OpenAI backends.
+
+### Baseline Results (financial domain, 50 cases)
+
+| Gap Type | Detection Rate |
+|----------|---------------|
+| `missing_intermediate_step` | 7/7 (100.0%) |
+| `semantic_inconsistency` | 3/5 (60.0%) |
+| `evidence_conclusion_mismatch` | 2/5 (40.0%) |
+| **Overall (in-scope, 17 cases)** | **12/17 (70.6%)** |
+
+Zero-shot, `typeform/distilbert-base-uncased-mnli`. Covers 3 of 8 gap types.
+
+### Usage
+
+```bash
+# NLI only (baseline)
+python scripts/run_verifier.py --domain financial
+
+# NLI + LLM-as-judge
+python scripts/run_verifier.py --domain financial --llm-review --llm-backend openai
+
+# GPU inference
+python scripts/run_verifier.py --device 0 --batch-size 64
+```
+
+Results are saved to `data/verifier_results/` with a summary report printed to stdout.
 
 ## License
 

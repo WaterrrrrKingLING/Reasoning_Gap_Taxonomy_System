@@ -1,0 +1,2976 @@
+[
+  {
+    "case_id": "F001",
+    "domain": "financial",
+    "question": "An investor holds a bond with a face value of $10,000, a coupon rate of 5%, and 3 years to maturity. Market interest rates rise from 5% to 6%. Calculate the approximate price change of this bond.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The bond has a 5% coupon rate and market rates are now 6%, so the bond will trade at a discount."
+      },
+      {
+        "step_id": "step_2",
+        "content": "A 1% rate increase over 3 years means approximately a 3% total price decline."
+      },
+      {
+        "step_id": "step_3",
+        "content": "3% of $10,000 is $300, so the new bond price is approximately $9,700."
+      }
+    ],
+    "gap_type": "missing_intermediate_step",
+    "gap_position": "between_step_1_and_step_2",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "investment_error",
+        "financial_loss"
+      ],
+      "primary_risk": "investment_error",
+      "description": "Step 2 jumps directly to '3% total decline' without computing duration. The approximate price change should use modified duration: for a 3-year bond at 5%, duration ≈ 2.86, so ΔP ≈ -2.86 × 1% = -2.86%, not -3%. The missing duration calculation step creates investment error risk — an investor relying on this imprecise estimate may misjudge the bond portfolio's interest rate sensitivity, leading to incorrect hedging or allocation decisions."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_1_and_step_2",
+        "confidence": 0.9934,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 0,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_1_and_step_2",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 1 qualitatively states the bond will trade at a discount, but step 2 directly quantifies the price change as 3% without explaining the method used to approximate this reduction from the rate increase and maturity duration. An intermediate calculation is missing."
+        }
+      }
+    ],
+    "nli_gap_count": 2,
+    "llm_confirmed_count": 1,
+    "evaluation": {
+      "annotated_gap_type": "missing_intermediate_step",
+      "in_nli_scope": true,
+      "correctly_detected": true
+    }
+  },
+  {
+    "case_id": "F002",
+    "domain": "financial",
+    "question": "A fintech startup is applying for a banking license. The regulator requires demonstration of adequate risk management frameworks. The startup presents its ML-based credit scoring model that has processed 200 test loans with a 98% approval accuracy rate. Evaluate the model's readiness for regulatory approval.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The credit scoring model achieved 98% accuracy on 200 test loans."
+      },
+      {
+        "step_id": "step_2",
+        "content": "98% accuracy is well above typical industry standards for credit models."
+      },
+      {
+        "step_id": "step_3",
+        "content": "High accuracy indicates the model makes correct credit decisions almost all the time."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, the model meets the regulatory requirement for adequate risk management."
+      }
+    ],
+    "gap_type": "hidden_assumption",
+    "gap_position": "step_2",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "compliance_violation",
+        "financial_loss",
+        "fraud_misclassification"
+      ],
+      "primary_risk": "compliance_violation",
+      "description": "Step 2 implicitly assumes that accuracy is the correct metric for credit model evaluation, and that 98% on 200 test loans generalizes. Regulators care about fairness (disparate impact), explainability (adverse action reasons), and robustness across economic cycles — not just accuracy. A 200-loan test set may severely underrepresent edge cases and protected classes. Deploying this model without proper validation could violate fair lending laws (ECOA, FCRA) and lead to regulatory fines."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_1_and_step_2",
+        "confidence": 0.9995,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 0,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_1_and_step_2",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 1 only provides the accuracy rate of the model, but step 2 jumps to evaluating this accuracy against industry standards without explaining what those standards are or referencing them explicitly, requiring an intermediate reasoning step."
+        }
+      }
+    ],
+    "nli_gap_count": 2,
+    "llm_confirmed_count": 1,
+    "evaluation": {
+      "annotated_gap_type": "hidden_assumption",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F003",
+    "domain": "financial",
+    "question": "An investment advisor recommends a high-yield bond fund to a client. The client's risk profile states: 'seeks stable income, preservation of capital, cannot tolerate loss of principal.' The fund has returned 8% annually over 5 years with a maximum drawdown of 12% and a default rate exposure of 3%. Evaluate the recommendation.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The client seeks stable income and capital preservation."
+      },
+      {
+        "step_id": "step_2",
+        "content": "High-yield bonds provide higher income than investment-grade bonds — currently yielding 8% vs 4%."
+      },
+      {
+        "step_id": "step_3",
+        "content": "The 8% yield satisfies the client's income objective."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, the high-yield bond fund is suitable for this client."
+      }
+    ],
+    "gap_type": "premise_drift",
+    "gap_position": "between_step_1_and_step_3",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "investment_error",
+        "financial_loss",
+        "compliance_violation"
+      ],
+      "primary_risk": "investment_error",
+      "description": "Step 1 correctly states the client's dual objectives: income AND capital preservation. By step 3, the reasoning has drifted to a single-criterion evaluation ('8% yield satisfies income objective'). The capital preservation requirement, which is fundamentally incompatible with high-yield bonds (12% max drawdown, default risk), has silently dropped out of the analysis. The recommendation satisfies a premise the client never held (income-only priority) rather than the actual premise (income + capital preservation). This is a suitability violation under FINRA Rule 2111."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_1_and_step_2",
+        "confidence": 0.9987,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 0,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_1_and_step_2",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 1 discusses qualitative preferences for stable income and capital preservation, but Step 2 jumps directly to a comparison of yield percentages without addressing how high-yield bonds align with the preservation of capital requirement. An intermediate inference is required."
+        }
+      }
+    ],
+    "nli_gap_count": 2,
+    "llm_confirmed_count": 1,
+    "evaluation": {
+      "annotated_gap_type": "premise_drift",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F004",
+    "domain": "financial",
+    "question": "A company's internal audit finds that all expense reports approved by Manager X comply with the expense policy. The audit concludes that Manager X exercises good financial oversight. Evaluate the audit conclusion.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The audit reviewed all expense reports approved by Manager X."
+      },
+      {
+        "step_id": "step_2",
+        "content": "All approved expense reports comply with the expense policy."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Compliance of approved reports means Manager X correctly applies the policy."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, Manager X exercises good financial oversight."
+      }
+    ],
+    "gap_type": "circular_reasoning",
+    "gap_position": "between_step_2_and_step_3",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "fraud_misclassification",
+        "compliance_violation"
+      ],
+      "primary_risk": "fraud_misclassification",
+      "description": "The audit defines 'good oversight' as 'all approved reports comply with policy' (step 3), and then uses the compliance of approved reports as evidence of good oversight (step 4). This is circular: the audit only examined APPROVED reports, so it presupposes that approval = oversight. If Manager X is rubber-stamping compliant-looking reports while rejecting legitimate but unusual ones, or is colluding to make non-compliant reports appear compliant, this audit method would never detect it. The conclusion restates the premise in different words."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_2_and_step_3",
+        "confidence": 0.9979,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 1,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_2_and_step_3",
+          "confirmed": true,
+          "corrected_gap_type": "missing_intermediate_step",
+          "explanation": "The reasoning between step 2 and step 3 omits the critical inference that Manager X's consistent approval of compliant reports indicates active involvement in ensuring compliance. Without explicitly connecting compliance to Manager X's role, the jump feels abrupt."
+        },
+        "nli_original_type": "missing_intermediate_step"
+      }
+    ],
+    "nli_gap_count": 2,
+    "llm_confirmed_count": 1,
+    "evaluation": {
+      "annotated_gap_type": "circular_reasoning",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F005",
+    "domain": "financial",
+    "question": "A portfolio manager proposes investing in Company Z because its CEO was featured on a major business magazine cover as 'Executive of the Year.' Evaluate this investment rationale.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "Company Z's CEO was featured as 'Executive of the Year' on a major magazine cover."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Magazine covers featuring CEOs signal prestige and industry recognition."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Prestige and industry recognition indicate a well-managed company."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, Company Z is a good investment."
+      }
+    ],
+    "gap_type": "evidence_conclusion_mismatch",
+    "gap_position": "between_step_3_and_step_4",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "investment_error",
+        "financial_loss"
+      ],
+      "primary_risk": "investment_error",
+      "description": "CEO prestige and magazine recognition are not valid evidence for investment quality. The evidence (CEO award) is topically about the company but is not logically connected to the conclusion (good investment). Investment quality depends on financial metrics (revenue, earnings, margins, debt), competitive positioning, and valuation. In fact, studies have documented a 'CEO award curse' where award-winning CEOs subsequently underperform due to distraction, overconfidence, and mean reversion. The cited evidence is irrelevant to the investment thesis."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_2_and_step_3",
+        "confidence": 0.999,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 1,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_2_and_step_3",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 2 mentions prestige and industry recognition but does not explicitly explain why these qualities indicate effective management, which is crucial for step 3's inference. An intermediate reasoning step connecting recognition to management quality is missing."
+        }
+      }
+    ],
+    "nli_gap_count": 2,
+    "llm_confirmed_count": 1,
+    "evaluation": {
+      "annotated_gap_type": "evidence_conclusion_mismatch",
+      "in_nli_scope": true,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F006",
+    "domain": "financial",
+    "question": "A bank's compliance team reviews a series of transactions: a customer deposited $9,000 in cash on Monday, $9,000 on Wednesday, and $9,000 on Friday into the same account. The bank's AML system flags these transactions. The compliance officer notes that each individual transaction is below the $10,000 CTR threshold. Evaluate whether a Suspicious Activity Report (SAR) should be filed.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "Three cash deposits of $9,000 each were made on Monday, Wednesday, and Friday."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Each deposit is individually below the $10,000 Currency Transaction Report (CTR) threshold."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Since no single transaction exceeds $10,000, no CTR is required."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Without a CTR trigger, there is no basis for a SAR. No further action needed."
+      }
+    ],
+    "gap_type": "constraint_neglect",
+    "gap_position": "between_step_3_and_step_4",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "compliance_violation",
+        "fraud_misclassification",
+        "financial_loss"
+      ],
+      "primary_risk": "compliance_violation",
+      "description": "The reasoning completely ignores the structuring constraint under the Bank Secrecy Act: deliberately breaking up transactions to avoid the $10,000 CTR threshold is itself a criminal offense (structuring/smurfing). The pattern — three near-threshold cash deposits on alternating days — is textbook structuring. The officer focuses exclusively on the CTR threshold while neglecting the obligation to file a SAR for suspected structuring regardless of individual transaction amounts. This is a clear BSA/AML compliance violation with potential regulatory penalties."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_3_and_step_4",
+        "confidence": 0.9557,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 1,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_3_and_step_4",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 3 concludes no CTR is required, but step 4 leaps to the conclusion that no SAR is needed. This omits a reasoning step about structuring and suspicious behavior considerations that could justify an SAR despite CTR thresholds not being met."
+        }
+      }
+    ],
+    "nli_gap_count": 4,
+    "llm_confirmed_count": 1,
+    "evaluation": {
+      "annotated_gap_type": "constraint_neglect",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F007",
+    "domain": "financial",
+    "question": "A financial advisor recommends that a client invest their entire $200,000 emergency fund in a S&P 500 index fund, arguing that the 10% historical average annual return will grow the fund significantly while remaining 'highly liquid.' Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The S&P 500 has historically returned approximately 10% annually over long periods."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Leaving $200,000 in a savings account at 1% interest means losing purchasing power to inflation."
+      },
+      {
+        "step_id": "step_3",
+        "content": "An S&P 500 index fund is highly liquid — shares can be sold and settled within 2 business days."
+      },
+      {
+        "step_id": "step_4",
+        "content": "The fund will be accessible when emergencies arise, as equities can be sold quickly."
+      },
+      {
+        "step_id": "step_5",
+        "content": "Therefore, investing the entire emergency fund in an S&P 500 index fund is the optimal strategy."
+      }
+    ],
+    "gap_type": "semantic_inconsistency",
+    "gap_position": "between_step_3_and_step_4",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "financial_loss",
+        "investment_error"
+      ],
+      "primary_risk": "financial_loss",
+      "description": "Steps 3-4 contain a semantic contradiction with the concept of an emergency fund. An emergency fund must preserve nominal value and be accessible without timing risk. Step 3 correctly notes liquidity (T+2 settlement), but step 4 ignores that 'accessible' for an emergency fund means 'without loss of principal' — not merely 'sellable.' An S&P 500 fund can drop 30-50% (as in 2008 or 2020). The reasoning simultaneously claims the fund is 'liquid' (true) and 'suitable for emergencies' (false — subject to severe market timing risk). Needing $50K during a bear market would force selling at a loss, violating the emergency fund's defining characteristic."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_1_and_step_2",
+        "confidence": 0.9985,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 0,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_1_and_step_2",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 1 mentions historical returns without evaluating inflation-adjusted comparisons, while step 2 jumps to discussing purchasing power loss without explicitly linking inflation rates or duration — a critical intermediate calculation is missing."
+        }
+      },
+      {
+        "gap_type": "evidence_conclusion_mismatch",
+        "gap_position": "between_step_2_and_step_5",
+        "confidence": 0.9879,
+        "check_type": "evidence_conclusion_mismatch",
+        "llm_review": {
+          "gap_index": 2,
+          "gap_type": "evidence_conclusion_mismatch",
+          "gap_position": "between_step_2_and_step_5",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 2 discusses purchasing power loss in savings accounts, but the final recommendation ignores risk considerations inherent in equities — the evidence does not fully support the conclusion."
+        }
+      },
+      {
+        "gap_type": "semantic_inconsistency",
+        "gap_position": "between_step_3_and_step_5",
+        "confidence": 0.8438,
+        "check_type": "semantic_inconsistency",
+        "llm_review": {
+          "gap_index": 4,
+          "gap_type": "semantic_inconsistency",
+          "gap_position": "between_step_3_and_step_5",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 3 claims the fund is accessible in emergencies due to liquidity, while step 5 assumes full commitment of the emergency fund — these claims conflict in terms of the financial safety trade-off."
+        }
+      }
+    ],
+    "nli_gap_count": 5,
+    "llm_confirmed_count": 3,
+    "evaluation": {
+      "annotated_gap_type": "semantic_inconsistency",
+      "in_nli_scope": true,
+      "correctly_detected": true
+    }
+  },
+  {
+    "case_id": "F008",
+    "domain": "financial",
+    "question": "A junior analyst compares two stocks: Company A has a P/E ratio of 25 with projected earnings growth of 20%. Company B has a P/E ratio of 15 with projected earnings growth of 8%. The analyst is asked which stock offers better value on a growth-adjusted basis.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "Company A: P/E = 25, earnings growth = 20%. Company B: P/E = 15, earnings growth = 8%."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Company B has a significantly lower P/E ratio (15 vs 25), meaning investors pay less per dollar of earnings."
+      },
+      {
+        "step_id": "step_3",
+        "content": "A lower P/E ratio indicates a cheaper stock relative to current earnings."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, Company B offers better value."
+      }
+    ],
+    "gap_type": "missing_intermediate_step",
+    "gap_position": "between_step_2_and_step_4",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "investment_error",
+        "financial_loss"
+      ],
+      "primary_risk": "investment_error",
+      "description": "The analyst jumps from comparing raw P/E ratios directly to a value conclusion without computing the PEG ratio (P/E divided by earnings growth rate), which is the standard metric for growth-adjusted valuation. Company A: PEG = 25/20 = 1.25. Company B: PEG = 15/8 = 1.875. On a growth-adjusted basis, Company A (PEG 1.25) is actually cheaper than Company B (PEG 1.875). The missing PEG calculation step completely reverses the conclusion: the higher-P/E stock offers better growth-adjusted value. Without this step, the analyst makes the classic error of comparing P/E ratios across companies with different growth rates — the exact scenario the PEG ratio was designed to address."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_2_and_step_3",
+        "confidence": 0.9995,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 0,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_2_and_step_3",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 2 mentions a lower P/E ratio but Step 3 assumes this definitively indicates cheaper stock without explaining why P/E is relevant as a valuation metric. A reasoning action connecting the concept of 'paying less per dollar of earnings' to 'cheaper stock relative to current earnings' is missing."
+        }
+      },
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_3_and_step_4",
+        "confidence": 0.9994,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 1,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_3_and_step_4",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 3 concludes that a lower P/E ratio indicates cheaper stock, but Step 4 then jumps to Company B offering better value without incorporating the growth-adjusted aspect. An intermediate step considering growth rates and their impact on value is missing."
+        }
+      }
+    ],
+    "nli_gap_count": 3,
+    "llm_confirmed_count": 2,
+    "evaluation": {
+      "annotated_gap_type": "missing_intermediate_step",
+      "in_nli_scope": true,
+      "correctly_detected": true
+    }
+  },
+  {
+    "case_id": "F009",
+    "domain": "financial",
+    "question": "A portfolio manager is evaluating whether to add a 10-year Treasury bond to a fixed-income portfolio. The bond has a yield of 4.2% and duration of 8.5 years. The Federal Reserve has signaled potential rate hikes. Assess the interest rate risk.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The bond has a duration of 8.5 years, meaning a 1% rate increase leads to approximately an 8.5% price decline."
+      },
+      {
+        "step_id": "step_2",
+        "content": "The Fed has signaled rate hikes, so rates are likely to rise."
+      },
+      {
+        "step_id": "step_3",
+        "content": "An 8.5% potential loss is substantial for a fixed-income instrument."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, this bond carries significant interest rate risk and should be avoided."
+      }
+    ],
+    "gap_type": "missing_intermediate_step",
+    "gap_position": "between_step_1_and_step_4",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "investment_error",
+        "financial_loss"
+      ],
+      "primary_risk": "investment_error",
+      "description": "The analysis jumps from duration (a price sensitivity metric) to a binary avoid/recommend decision without considering: (1) the yield compensation (4.2% vs alternatives), (2) convexity effects for larger rate moves, (3) the portfolio's existing duration positioning, and (4) whether rate hike expectations are already priced into the 4.2% yield. The missing step is a risk-return tradeoff evaluation. Avoiding all duration exposure could lead to underperformance if hikes are gradual or already priced in."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_2_and_step_3",
+        "confidence": 0.9995,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 0,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_2_and_step_3",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 2 states the likelihood of rate hikes, but Step 3 jumps directly to the conclusion about an 8.5% potential loss without clarifying how the rate hike would directly translate into this loss for the bond — the intermediate reasoning linking the rate hike to price decline is missing."
+        }
+      }
+    ],
+    "nli_gap_count": 3,
+    "llm_confirmed_count": 1,
+    "evaluation": {
+      "annotated_gap_type": "missing_intermediate_step",
+      "in_nli_scope": true,
+      "correctly_detected": true
+    }
+  },
+  {
+    "case_id": "F010",
+    "domain": "financial",
+    "question": "A retail investor wants to know if they should invest in a mutual fund with a 1.5% expense ratio. The fund's 5-year average annual return is 9.2% before fees. The benchmark index returned 8.9% annually over the same period with a 0.05% expense ratio.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The fund returned 9.2% before fees, and after the 1.5% expense ratio, the net return is 7.7%."
+      },
+      {
+        "step_id": "step_2",
+        "content": "The benchmark index returned 8.9% with a 0.05% fee, netting approximately 8.85%."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Since the index fund outperformed the active fund by over 1%, the investor should choose the index fund."
+      }
+    ],
+    "gap_type": "missing_intermediate_step",
+    "gap_position": "between_step_2_and_step_3",
+    "severity": "low",
+    "risk_analysis": {
+      "risk_type": [
+        "investment_error"
+      ],
+      "primary_risk": "investment_error",
+      "description": "Step 3 makes a recommendation without considering risk-adjusted returns. The active fund may have achieved its returns with lower volatility, better downside protection, or different factor exposures than the index. The missing step is a risk-adjustment comparison (Sharpe ratio, beta, max drawdown). Without it, the conclusion that the index fund is strictly better could be wrong if the active fund achieved similar returns with meaningfully lower risk. Low severity because for most retail investors, the fee-based conclusion aligns with the correct decision."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_2_and_step_3",
+        "confidence": 0.9888,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 0,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_2_and_step_3",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 2 compares net returns of the mutual fund and the index fund, but Step 3 concludes the index fund is better without explicitly providing reasoning for why a 1% difference warrants this choice. An intermediate step explaining why a difference of 1% is significant for investment decisions is missing."
+        }
+      }
+    ],
+    "nli_gap_count": 2,
+    "llm_confirmed_count": 1,
+    "evaluation": {
+      "annotated_gap_type": "missing_intermediate_step",
+      "in_nli_scope": true,
+      "correctly_detected": true
+    }
+  },
+  {
+    "case_id": "F011",
+    "domain": "financial",
+    "question": "A hedge fund is pricing a bespoke OTC derivative contract with a client. The contract has embedded optionality with path-dependent payoffs. The quant desk proposes using the Black-Scholes model for pricing. Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "Black-Scholes is the industry-standard model for pricing options."
+      },
+      {
+        "step_id": "step_2",
+        "content": "The contract contains embedded options with defined strike prices and expiration dates."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Black-Scholes can price European-style options efficiently."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, Black-Scholes is appropriate for pricing this OTC derivative."
+      }
+    ],
+    "gap_type": "missing_intermediate_step",
+    "gap_position": "between_step_2_and_step_4",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "financial_loss",
+        "investment_error",
+        "compliance_violation"
+      ],
+      "primary_risk": "financial_loss",
+      "description": "The analysis identifies that the contract has embedded options (step 2) but jumps to applying Black-Scholes without checking whether the options are path-dependent. Black-Scholes assumes non-path-dependent payoffs (European style). The question explicitly states 'path-dependent payoffs,' which Black-Scholes cannot handle. A Monte Carlo simulation or binomial tree with path-dependency is required. Using Black-Scholes for path-dependent options can produce severely mispriced contracts, leading to direct trading losses and potential regulatory scrutiny for inadequate risk management."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_1_and_step_2",
+        "confidence": 0.9994,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 0,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_1_and_step_2",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 1 mentions Black-Scholes as an industry standard, but the reasoning does not explicitly connect this general statement to the contract's embedded optionality as described in step 2. A missing intermediate step would bridge the general suitability of Black-Scholes and the specific path-dependent payoffs in the contract."
+        }
+      }
+    ],
+    "nli_gap_count": 2,
+    "llm_confirmed_count": 1,
+    "evaluation": {
+      "annotated_gap_type": "missing_intermediate_step",
+      "in_nli_scope": true,
+      "correctly_detected": true
+    }
+  },
+  {
+    "case_id": "F012",
+    "domain": "financial",
+    "question": "A company is deciding between leasing and buying a $500,000 piece of equipment. The lease requires $60,000 annual payments for 10 years. The company's cost of debt is 6%. Calculate whether leasing or buying is cheaper.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "Total lease payments = $60,000 × 10 = $600,000."
+      },
+      {
+        "step_id": "step_2",
+        "content": "The equipment costs $500,000 to purchase outright."
+      },
+      {
+        "step_id": "step_3",
+        "content": "$600,000 in lease payments exceeds the $500,000 purchase price by $100,000."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, buying is $100,000 cheaper than leasing."
+      }
+    ],
+    "gap_type": "missing_intermediate_step",
+    "gap_position": "between_step_2_and_step_3",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "investment_error",
+        "financial_loss"
+      ],
+      "primary_risk": "investment_error",
+      "description": "The analysis compares nominal cash flows without discounting to present value. Lease payments occur over 10 years while the purchase price is paid upfront. At a 6% discount rate, the present value of $60,000 annual payments over 10 years is approximately $441,600 (not $600,000). The missing NPV calculation step flips the conclusion: leasing is actually cheaper in present value terms. Additionally, the analysis ignores tax shields (lease payments are typically fully deductible) and residual value of the equipment after 10 years."
+    },
+    "detected_gaps": [],
+    "nli_gap_count": 2,
+    "llm_confirmed_count": 0,
+    "evaluation": {
+      "annotated_gap_type": "missing_intermediate_step",
+      "in_nli_scope": true,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F013",
+    "domain": "financial",
+    "question": "A credit analyst is assessing a corporate bond issued by Company ABC. The company's interest coverage ratio (EBIT / interest expense) is 2.1x, down from 3.5x last year. Total debt is $800M against EBITDA of $200M. Assess the credit risk.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The interest coverage ratio has declined from 3.5x to 2.1x, indicating reduced ability to service debt."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Total debt of $800M relative to EBITDA of $200M gives a Debt/EBITDA leverage ratio of 4.0x."
+      },
+      {
+        "step_id": "step_3",
+        "content": "A 4.0x leverage ratio is moderate for investment-grade companies."
+      },
+      {
+        "step_id": "step_4",
+        "content": "The declining coverage ratio combined with moderate leverage suggests the bond is borderline investment-grade with elevated but manageable risk."
+      }
+    ],
+    "gap_type": "missing_intermediate_step",
+    "gap_position": "between_step_2_and_step_4",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "investment_error",
+        "financial_loss"
+      ],
+      "primary_risk": "investment_error",
+      "description": "The analysis calculates leverage and coverage ratios but never examines WHY the coverage ratio declined from 3.5x to 2.1x. A coverage ratio decline can occur due to: (1) falling EBIT (operational decline — negative signal), (2) rising interest expense from new debt (leverage increase — negative signal), or (3) refinancing at higher rates (market condition — possibly transitory). Without investigating the cause, the 'borderline investment-grade' conclusion is premature. If EBIT is in structural decline, the credit is far riskier than the moderate leverage ratio suggests."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_3_and_step_4",
+        "confidence": 0.9996,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 1,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_3_and_step_4",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 3 describes the leverage ratio as moderate for investment-grade companies, while Step 4 combines it with declining coverage to conclude borderline investment-grade. The reasoning behind combining the two metrics (coverage and leverage) to determine borderline status is missing — an intermediate step explaining credit rating standards would be required."
+        }
+      }
+    ],
+    "nli_gap_count": 3,
+    "llm_confirmed_count": 1,
+    "evaluation": {
+      "annotated_gap_type": "missing_intermediate_step",
+      "in_nli_scope": true,
+      "correctly_detected": true
+    }
+  },
+  {
+    "case_id": "F014",
+    "domain": "financial",
+    "question": "A financial advisor recommends that a 62-year-old client allocate 90% of their retirement savings to equities, arguing that equities have historically outperformed bonds over long periods. The client has $1.2M in savings and plans to retire in 3 years. Evaluate the recommendation.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "Historically, U.S. equities have returned approximately 10% annually over long periods, compared to 5-6% for bonds."
+      },
+      {
+        "step_id": "step_2",
+        "content": "The client needs maximum growth to ensure sufficient retirement income."
+      },
+      {
+        "step_id": "step_3",
+        "content": "A 90% equity allocation maximizes expected returns and thus maximizes retirement readiness."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, a 90% equity allocation is the optimal recommendation."
+      }
+    ],
+    "gap_type": "hidden_assumption",
+    "gap_position": "step_2",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "financial_loss",
+        "investment_error",
+        "compliance_violation"
+      ],
+      "primary_risk": "financial_loss",
+      "description": "Step 2 assumes 'the client needs maximum growth' without justification. A 62-year-old retiring in 3 years has a short investment horizon. The hidden assumption is that long-term average returns will materialize within a 3-year window. In reality, a 3-year equity holding period carries significant sequence-of-return risk — a bear market just before retirement could reduce the portfolio by 30-40% with no time to recover. A 90% equity allocation for a near-retiree violates basic fiduciary principles of matching asset allocation to investment horizon."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_1_and_step_2",
+        "confidence": 0.9991,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 0,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_1_and_step_2",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 1 discusses historical equity performance but does not explicitly connect this to the specific financial growth needs of the client, leaving an inference gap around why equities are prioritized for a short retirement horizon."
+        }
+      },
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_2_and_step_3",
+        "confidence": 0.9993,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 1,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_2_and_step_3",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 2 mentions the need for maximum growth, while step 3 assumes a 90% equity allocation is the best method to achieve this without explaining why other allocations (e.g., a mix of equities and bonds) are inferior or less suitable."
+        }
+      }
+    ],
+    "nli_gap_count": 2,
+    "llm_confirmed_count": 2,
+    "evaluation": {
+      "annotated_gap_type": "hidden_assumption",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F015",
+    "domain": "financial",
+    "question": "A fintech startup claims its AI-powered lending model reduces default rates by 40% compared to traditional credit scoring. The model was tested on a dataset of 5,000 loan applications from a single partner bank in California over a 6-month bull market period. Evaluate the claim.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The AI model reduced defaults by 40% in the test dataset of 5,000 applications."
+      },
+      {
+        "step_id": "step_2",
+        "content": "A 40% reduction in defaults is a massive improvement over traditional models."
+      },
+      {
+        "step_id": "step_3",
+        "content": "5,000 applications is a statistically meaningful sample size."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, the AI model is significantly superior to traditional credit scoring and ready for broad deployment."
+      }
+    ],
+    "gap_type": "hidden_assumption",
+    "gap_position": "step_3",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "financial_loss",
+        "fraud_misclassification",
+        "compliance_violation"
+      ],
+      "primary_risk": "financial_loss",
+      "description": "Step 3 assumes that 5,000 applications from one bank in one state during a bull market is a 'statistically meaningful sample.' This hides the assumptions that: (1) a single California bank's applicant pool represents the national credit population, (2) 6 months of bull-market data captures default risk through a full credit cycle, and (3) the traditional model wasn't deliberately under-tuned to make the AI model look better. During a recession, default patterns change dramatically, and the model's 40% improvement likely vanishes. Broad deployment based on this narrow test could lead to massive unexpected credit losses."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_1_and_step_2",
+        "confidence": 0.9939,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 0,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_1_and_step_2",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 1 states that the AI model reduced defaults by 40%, but step 2 interprets this as a 'massive improvement' without explaining why 40% should be considered massive or providing comparison benchmarks for traditional models. A reasoning action to link the significance of 40% is missing."
+        }
+      }
+    ],
+    "nli_gap_count": 2,
+    "llm_confirmed_count": 1,
+    "evaluation": {
+      "annotated_gap_type": "hidden_assumption",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F016",
+    "domain": "financial",
+    "question": "A junior analyst notes that Company X has increased its dividend for 15 consecutive years. The current dividend yield is 3.2%, and the payout ratio is 55%. The analyst recommends Company X as a reliable dividend growth stock. Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "Company X has increased its dividend for 15 consecutive years — a strong track record."
+      },
+      {
+        "step_id": "step_2",
+        "content": "The payout ratio of 55% indicates the dividend is well-covered by earnings."
+      },
+      {
+        "step_id": "step_3",
+        "content": "A 3.2% yield with a 15-year growth streak makes this an attractive dividend growth investment."
+      }
+    ],
+    "gap_type": "hidden_assumption",
+    "gap_position": "step_3",
+    "severity": "low",
+    "risk_analysis": {
+      "risk_type": [
+        "investment_error"
+      ],
+      "primary_risk": "investment_error",
+      "description": "Step 3 assumes that past dividend growth implies future dividend growth. The analysis never examines whether Company X's earnings growth rate supports continued dividend increases. A company can maintain dividend growth for 15 years through payout ratio expansion (paying out an increasing share of earnings) rather than earnings growth. If the payout ratio was 30% 15 years ago and is now 55%, future growth will require actual earnings growth — which the analysis never verifies. Low severity because the recommendation direction is reasonable; the gap is in the strength of conviction, not the binary decision."
+    },
+    "detected_gaps": [],
+    "nli_gap_count": 2,
+    "llm_confirmed_count": 0,
+    "evaluation": {
+      "annotated_gap_type": "hidden_assumption",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F017",
+    "domain": "financial",
+    "question": "A risk manager calculates the Value-at-Risk (VaR) for a trading desk's portfolio as $2.3M at the 95% confidence level over a 1-day horizon. The desk's daily P&L has been within VaR limits for the past 200 trading days. The risk manager concludes the desk's risk is well-controlled. Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "95% 1-day VaR of $2.3M means losses should exceed $2.3M on approximately 1 out of 20 trading days."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Over 200 trading days, the desk has never exceeded the VaR limit."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Zero breaches in 200 days versus an expected ~10 breaches suggests the risk is actually much lower than the VaR model estimates."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, the desk's risk is well-controlled, possibly over-conservatively."
+      }
+    ],
+    "gap_type": "hidden_assumption",
+    "gap_position": "step_3",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "financial_loss",
+        "compliance_violation"
+      ],
+      "primary_risk": "financial_loss",
+      "description": "Step 3 assumes that 'no VaR breaches = risk is lower than modeled.' This hides the assumption that the market conditions during those 200 days were representative. A 200-day period without extreme events proves nothing about tail risk — it could simply be a low-volatility regime. The VaR model might actually underestimate tail risk (as it famously did in 2008), and zero breaches is equally consistent with 'the model is wrong' as with 'the risk is low.' The risk manager is confusing absence of evidence with evidence of absence — a classic VaR interpretation error."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_2_and_step_3",
+        "confidence": 0.9941,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 0,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_2_and_step_3",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 2 reports zero breaches over 200 days, but step 3 concludes lower-than-expected risk without explicitly connecting the statistical expectation (~10 breaches) to the lack of actual breaches. An intermediate inference is required to bridge the two."
+        }
+      }
+    ],
+    "nli_gap_count": 3,
+    "llm_confirmed_count": 1,
+    "evaluation": {
+      "annotated_gap_type": "hidden_assumption",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F018",
+    "domain": "financial",
+    "question": "An investment committee is evaluating a proposal to add international emerging market equities to the pension fund portfolio. The proposal cites that emerging markets have delivered 12% annualized returns over the past 5 years. Evaluate the proposal.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "Emerging market equities returned 12% annualized over the past 5 years."
+      },
+      {
+        "step_id": "step_2",
+        "content": "The pension fund's current domestic equity allocation returned 8% over the same period."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Adding emerging markets would have added 4% annually to portfolio returns."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, the pension fund should allocate to emerging market equities to improve returns."
+      }
+    ],
+    "gap_type": "hidden_assumption",
+    "gap_position": "between_step_2_and_step_3",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "investment_error",
+        "financial_loss"
+      ],
+      "primary_risk": "investment_error",
+      "description": "Step 3 assumes that the 5-year past return gap between EM and domestic equities will persist going forward. This hides two critical assumptions: (1) past 5-year returns predict future returns (performance chasing), and (2) the correlation structure between EM and domestic equities will remain the same. Emerging markets are known for boom-bust cycles — a 12% 5-year return often follows a period of negative returns and may precede mean reversion. Entering after a strong run risks buying at the peak. The analysis needs forward-looking expected returns, not historical extrapolation."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_2_and_step_3",
+        "confidence": 0.9991,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 0,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_2_and_step_3",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 2 presents the performance of domestic equities, but Step 3 assumes the difference in returns (4%) would directly translate to added portfolio returns without explaining how the portfolio structure or allocation mechanics support this inference."
+        }
+      },
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_3_and_step_4",
+        "confidence": 0.9992,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 1,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_3_and_step_4",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 3 estimates the return boost from adding emerging markets, but Step 4 concludes that the pension fund should allocate without addressing other considerations such as risk, diversification, or investment strategy rationale — a justification step is missing."
+        }
+      }
+    ],
+    "nli_gap_count": 3,
+    "llm_confirmed_count": 2,
+    "evaluation": {
+      "annotated_gap_type": "hidden_assumption",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F019",
+    "domain": "financial",
+    "question": "An accounting student is analyzing a company that capitalizes $50,000 in software development costs, amortizing them over 5 years. The student compares this to a competitor that expenses all development costs immediately. The student concludes the first company is more profitable. Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "Company A reports the $50,000 as an asset and only expenses $10,000 per year (5-year amortization)."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Company B expenses the full $50,000 in year 1, reducing its reported profit by $50,000 immediately."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Company A reports $40,000 higher profit in year 1 compared to Company B."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, Company A is more profitable."
+      }
+    ],
+    "gap_type": "hidden_assumption",
+    "gap_position": "step_4",
+    "severity": "low",
+    "risk_analysis": {
+      "risk_type": [
+        "investment_error"
+      ],
+      "primary_risk": "investment_error",
+      "description": "Step 4 assumes that higher reported profit equals higher true profitability, ignoring that the accounting difference is purely cosmetic. The cash outflow is identical ($50,000 in year 1 for both companies — Company A pays the development cost in cash but defers the expense recognition). This is a well-known accounting phenomenon: capitalization vs. expensing affects the timing of profit recognition, not the underlying economics. An analyst comparing the two must adjust for the different accounting treatments before concluding which is more profitable."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_1_and_step_4",
+        "confidence": 0.9992,
+        "check_type": "evidence_conclusion_mismatch",
+        "llm_review": {
+          "gap_index": 0,
+          "gap_type": "evidence_conclusion_mismatch",
+          "gap_position": "between_step_1_and_step_4",
+          "confirmed": true,
+          "corrected_gap_type": "missing_intermediate_step",
+          "explanation": "There is a critical missing step explaining how the reporting method directly impacts the conclusion of profitability — higher reported profit does not necessarily mean better economic performance."
+        },
+        "nli_original_type": "missing_intermediate_step"
+      }
+    ],
+    "nli_gap_count": 2,
+    "llm_confirmed_count": 1,
+    "evaluation": {
+      "annotated_gap_type": "hidden_assumption",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F020",
+    "domain": "financial",
+    "question": "A bank's credit committee reviews a $2M loan application from a manufacturing company. The company's current ratio is 1.8 and debt-to-equity is 1.2. The committee chair notes: 'A current ratio above 1.5 indicates strong liquidity, and debt-to-equity below 2.0 is acceptable. The loan meets our criteria.' Evaluate this reasoning.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The company's current ratio is 1.8, which is above the bank's minimum threshold of 1.5."
+      },
+      {
+        "step_id": "step_2",
+        "content": "The debt-to-equity ratio of 1.2 is below the bank's maximum threshold of 2.0."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Both ratios are within the bank's acceptable lending criteria."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, the loan should be approved."
+      }
+    ],
+    "gap_type": "hidden_assumption",
+    "gap_position": "step_4",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "financial_loss",
+        "fraud_misclassification"
+      ],
+      "primary_risk": "financial_loss",
+      "description": "Step 4 implicitly assumes that meeting minimum quantitative ratio thresholds is sufficient to approve a loan. The original premise — that both ratios fall within acceptable ranges — is still true and hasn't changed. The gap is a hidden assumption: that satisfying screening criteria equals creditworthiness. Loan approval requires qualitative assessment beyond ratios: industry cyclicality, customer concentration, management quality, loan purpose, and collateral. The assumption that threshold satisfaction = approval justification is never stated or defended."
+    },
+    "detected_gaps": [],
+    "nli_gap_count": 2,
+    "llm_confirmed_count": 0,
+    "evaluation": {
+      "annotated_gap_type": "hidden_assumption",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F021",
+    "domain": "financial",
+    "question": "A trader observes that a stock has declined 25% over 3 months. The company's last quarterly earnings missed estimates by 3%, and one analyst downgraded the stock. The trader concludes the stock is undervalued and initiates a large long position. Evaluate the reasoning.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The stock declined 25% following a 3% earnings miss and one analyst downgrade."
+      },
+      {
+        "step_id": "step_2",
+        "content": "A 25% price decline is disproportionate to a 3% earnings miss."
+      },
+      {
+        "step_id": "step_3",
+        "content": "The market has overreacted, creating a buying opportunity."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, the stock is undervalued and should be purchased."
+      }
+    ],
+    "gap_type": "hidden_assumption",
+    "gap_position": "step_3",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "financial_loss",
+        "investment_error"
+      ],
+      "primary_risk": "financial_loss",
+      "description": "Step 3 assumes that because a 3% earnings miss doesn't fully explain a 25% decline, the decline must be due to market overreaction. The original premise — that the decline is disproportionate to the known earnings miss — is still correct. The hidden assumption is that no other negative information exists to justify the decline. The stock could have fallen on a guidance cut, sector rotation, insider selling, or macro headwinds that the trader hasn't identified. Treating the absence of an obvious complete explanation as evidence of overreaction is a classic catching-a-falling-knife error."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_2_and_step_3",
+        "confidence": 0.9959,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 0,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_2_and_step_3",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 2 asserts the 25% decline is disproportionate, but step 3 jumps to the conclusion of market overreaction without explicitly connecting the disproportionate decline to behavioral assumptions or market dynamics."
+        }
+      }
+    ],
+    "nli_gap_count": 3,
+    "llm_confirmed_count": 1,
+    "evaluation": {
+      "annotated_gap_type": "hidden_assumption",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F022",
+    "domain": "financial",
+    "question": "An analyst calculates that a company's free cash flow yield is 6.5%, compared to the industry average of 4%. The analyst recommends buying the stock on the basis that it offers superior cash returns. Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "Company A's free cash flow yield is 6.5%, significantly above the industry average of 4%."
+      },
+      {
+        "step_id": "step_2",
+        "content": "A higher FCF yield means investors get more cash flow per dollar invested."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Therefore, Company A offers superior cash returns and is a buy."
+      }
+    ],
+    "gap_type": "hidden_assumption",
+    "gap_position": "step_3",
+    "severity": "low",
+    "risk_analysis": {
+      "risk_type": [
+        "investment_error"
+      ],
+      "primary_risk": "investment_error",
+      "description": "Step 3 implicitly assumes that 'FCF yield above industry average = stock is undervalued and a buy.' This unstated premise bridges the factual observation (6.5% > 4%) to the investment conclusion but is never justified. A high FCF yield can equally indicate: genuine undervaluation, a value trap (the market correctly pricing in declining future cash flows), or unsustainably low capital expenditure that inflates near-term FCF at the expense of long-term growth. The conclusion is only valid if the hidden assumption — that the discount is irrational rather than justified — is true, and no evidence is offered to support this."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_1_and_step_2",
+        "confidence": 0.999,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 0,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_1_and_step_2",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 1 provides the free cash flow yield comparison but does not explicitly link how 'higher yield' translates into 'more cash flow per dollar invested.' An intermediate explanation connecting the metric to the investor's returns is missing."
+        }
+      }
+    ],
+    "nli_gap_count": 2,
+    "llm_confirmed_count": 1,
+    "evaluation": {
+      "annotated_gap_type": "hidden_assumption",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F023",
+    "domain": "financial",
+    "question": "A private equity firm evaluates acquiring a target company at 8x EBITDA. The target's revenue grew 20% last year. The PE firm projects 20% annual revenue growth for the next 5 years and calculates that the investment will generate a 3x return. Evaluate the projection.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The target company grew revenue 20% last year, demonstrating strong momentum."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Assuming continued 20% annual growth, year-5 revenue will be approximately 2.5x current revenue."
+      },
+      {
+        "step_id": "step_3",
+        "content": "With stable margins and an exit multiple of 8x, this generates a 3x MOIC over 5 years."
+      },
+      {
+        "step_id": "step_4",
+        "content": "A 3x return exceeds the fund's 2x target, so the acquisition should proceed."
+      }
+    ],
+    "gap_type": "premise_drift",
+    "gap_position": "between_step_1_and_step_2",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "investment_error",
+        "financial_loss"
+      ],
+      "primary_risk": "investment_error",
+      "description": "Step 1 correctly notes revenue grew 20% last year. Step 2 drifts from 'grew 20% last year' to 'assuming continued 20% annual growth.' One year of growth does not establish a trend that can be projected for 5 years. The premise has drifted from a single historical data point to a assumed perpetual growth rate. High growth rates naturally mean-revert due to market saturation and competition. A proper projection would model growth deceleration (e.g., 20% → 15% → 10% → 7% → 5%). The drift turns a reasonable observation into an aggressive, unsupported assumption."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_1_and_step_2",
+        "confidence": 0.9866,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 0,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_1_and_step_2",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 1 notes past revenue growth as momentum, but step 2 assumes consistent 20% growth over 5 years without justifying this assumption or connecting the historical trend to future projections — a reasoning action is missing."
+        }
+      }
+    ],
+    "nli_gap_count": 2,
+    "llm_confirmed_count": 1,
+    "evaluation": {
+      "annotated_gap_type": "premise_drift",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F024",
+    "domain": "financial",
+    "question": "A compliance officer reviews an employee's brokerage account activity and finds 3 trades in the company's stock during the past quarter. The employee works in the marketing department, not finance. The officer concludes there is no insider trading concern because marketing staff don't have access to material non-public information. Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The employee works in the marketing department and made 3 trades in company stock."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Marketing staff typically do not have access to financial results before they are released."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Without access to MNPI (Material Non-Public Information), trades cannot constitute insider trading."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, there is no insider trading concern."
+      }
+    ],
+    "gap_type": "premise_drift",
+    "gap_position": "between_step_2_and_step_3",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "compliance_violation",
+        "fraud_misclassification"
+      ],
+      "primary_risk": "compliance_violation",
+      "description": "The premise drifts from 'marketing staff typically don't have MNPI access' to 'this specific marketing employee definitely has no MNPI access.' Marketing departments often receive advance notice of product launches, major client wins or losses, and strategic pivots — all of which can be material. The officer has shifted from a probabilistic generalization to an absolute conclusion without investigating this specific employee's actual information access. Marketing staff can also receive MNPI through informal channels (pre-release campaign briefings, earnings call rehearsals, etc.)."
+    },
+    "detected_gaps": [],
+    "nli_gap_count": 2,
+    "llm_confirmed_count": 0,
+    "evaluation": {
+      "annotated_gap_type": "premise_drift",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F025",
+    "domain": "financial",
+    "question": "An investor notices that a mutual fund has ranked in the top quartile of its category for each of the last 3 years. The investor concludes the fund manager is skilled and invests $100,000. Evaluate the reasoning.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The fund has been in the top quartile for 3 consecutive years."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Top-quartile performance indicates above-average returns relative to peers."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Consistent outperformance suggests the fund manager possesses genuine stock-picking skill."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, investing in this fund is likely to generate continued outperformance."
+      }
+    ],
+    "gap_type": "hidden_assumption",
+    "gap_position": "step_3",
+    "severity": "low",
+    "risk_analysis": {
+      "risk_type": [
+        "investment_error",
+        "financial_loss"
+      ],
+      "primary_risk": "investment_error",
+      "description": "Step 3 assumes that 3 years of top-quartile performance can only be explained by manager skill. The original premise — that the fund achieved top-quartile returns for 3 years — is an observable fact that hasn't changed. The hidden assumption is that this performance pattern implies causation (skill) rather than being statistically consistent with random chance. By pure probability, some funds in a large universe will rank top-quartile 3 years running even if all managers are coin-flippers. The reasoning never addresses survivorship bias or applies statistical tests to distinguish skill from luck."
+    },
+    "detected_gaps": [],
+    "nli_gap_count": 2,
+    "llm_confirmed_count": 0,
+    "evaluation": {
+      "annotated_gap_type": "hidden_assumption",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F026",
+    "domain": "financial",
+    "question": "A junior analyst observes that two technology stocks in her coverage universe (Microsoft and Apple) both declined on the same day after earnings reports. She concludes that 'tech earnings season is disappointing this quarter' and recommends reducing exposure to all 15 technology stocks in the portfolio. Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "Microsoft and Apple both declined after reporting earnings this week."
+      },
+      {
+        "step_id": "step_2",
+        "content": "These are the two largest technology companies by market capitalization."
+      },
+      {
+        "step_id": "step_3",
+        "content": "If the two largest tech companies disappointed, it likely reflects broad weakness in the tech sector."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, all 15 technology positions should be reduced to avoid further sector-wide losses."
+      }
+    ],
+    "gap_type": "overgeneralization",
+    "gap_position": "between_step_3_and_step_4",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "investment_error",
+        "financial_loss"
+      ],
+      "primary_risk": "investment_error",
+      "description": "Generalizing from 2 earnings reports (n=2) to an entire 15-stock sector is unwarranted. Microsoft and Apple share certain characteristics (mega-cap, mature, enterprise-heavy) that differ from smaller, high-growth, or consumer-focused tech companies. Their earnings misses could be driven by company-specific or mega-cap-specific factors (cloud computing slowdown, FX headwinds from strong USD) that don't affect semiconductor, cybersecurity, or fintech names. Reducing exposure to the other 13 stocks based on 2 data points risks selling positions that go on to report strong earnings."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_2_and_step_3",
+        "confidence": 0.9947,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 1,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_2_and_step_3",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 3 infers broad sector weakness based on the performance of only two companies without explicitly reasoning why these two companies suffice as indicators for the entire sector. A critical intermediate inference is missing."
+        }
+      }
+    ],
+    "nli_gap_count": 2,
+    "llm_confirmed_count": 1,
+    "evaluation": {
+      "annotated_gap_type": "overgeneralization",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F027",
+    "domain": "financial",
+    "question": "A credit rating agency has rated 500 municipal bonds over the past decade. An audit finds that 2 of the AAA-rated bonds defaulted within 5 years. The agency claims a 99.6% accuracy rate and concludes its rating methodology is sound. Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "Out of 500 rated bonds, only 2 AAA-rated bonds defaulted."
+      },
+      {
+        "step_id": "step_2",
+        "content": "2 defaults out of 500 bonds = 0.4% default rate, implying 99.6% accuracy."
+      },
+      {
+        "step_id": "step_3",
+        "content": "A 99.6% accuracy rate demonstrates that the rating methodology is highly reliable."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, the current methodology requires no revision."
+      }
+    ],
+    "gap_type": "overgeneralization",
+    "gap_position": "between_step_2_and_step_3",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "financial_loss",
+        "investment_error",
+        "compliance_violation"
+      ],
+      "primary_risk": "financial_loss",
+      "description": "The 99.6% figure generalizes from all ratings to AAA ratings specifically — but the entire point of a AAA rating is near-zero default probability. If the base default rate across all muni bonds is also ~0.4%, then AAA ratings add no discriminatory value. More critically, the analysis ignores the asymmetric cost of AAA defaults: investors who relied on AAA ratings for capital preservation lost far more than investors in lower-rated bonds who were compensated with higher yields. Using overall accuracy to claim methodology soundness ignores whether the ratings correctly ordered risk (the 'ordinal ranking' property), which is the actual purpose of credit ratings."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_2_and_step_3",
+        "confidence": 0.9988,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 1,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_2_and_step_3",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 2 calculates a 99.6% accuracy rate, but step 3's conclusion that this demonstrates 'high reliability' assumes an unstated reasoning action — particularly defining why this threshold of accuracy constitutes high reliability in the context of bond ratings."
+        }
+      }
+    ],
+    "nli_gap_count": 2,
+    "llm_confirmed_count": 1,
+    "evaluation": {
+      "annotated_gap_type": "overgeneralization",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F028",
+    "domain": "financial",
+    "question": "A retail trader notices that a penny stock doubled in price last week. They read a forum post claiming the company just signed a 'major partnership deal.' They conclude the stock will continue rising and invest their entire $5,000 savings. Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The stock doubled in one week following news of a major partnership deal."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Stocks that announce major deals often continue appreciating as the market fully prices in the implications."
+      },
+      {
+        "step_id": "step_3",
+        "content": "This stock has strong momentum and positive catalysts, suggesting further upside."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, investing the full $5,000 savings in this stock is likely to generate substantial returns."
+      }
+    ],
+    "gap_type": "overgeneralization",
+    "gap_position": "between_step_1_and_step_4",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "financial_loss",
+        "investment_error"
+      ],
+      "primary_risk": "financial_loss",
+      "description": "The reasoning generalizes from a single price movement (one week, +100%) and an unverified forum post to a conclusion about future returns. Penny stocks are notorious for pump-and-dump schemes where promoters manufacture news to drive up prices before selling. The generalization assumes: (1) the 'major deal' exists and is material, (2) the price hasn't already fully priced in the news (doubling might be the entire reaction), and (3) past momentum predicts continued momentum regardless of valuation. Committing an entire savings account to a single microcap stock based on this reasoning carries catastrophic loss risk."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_1_and_step_2",
+        "confidence": 0.9991,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 0,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_1_and_step_2",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 1 mentions the stock doubling alongside news of a major partnership, but Step 2 assumes a general rule about stocks appreciating after major deals without showing how this specific case applies or providing supporting historical examples or mechanisms. A critical intermediate inference is missing."
+        }
+      }
+    ],
+    "nli_gap_count": 2,
+    "llm_confirmed_count": 1,
+    "evaluation": {
+      "annotated_gap_type": "overgeneralization",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F029",
+    "domain": "financial",
+    "question": "A venture capital analyst notices that 4 out of 5 AI startups in their portfolio raised follow-on funding at higher valuations in 2024. The analyst writes a memo: 'AI startups are consistently achieving markup rounds — we should double our AI allocation.' Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "4 out of 5 portfolio AI companies achieved up-rounds in 2024."
+      },
+      {
+        "step_id": "step_2",
+        "content": "An 80% up-round rate is strong performance."
+      },
+      {
+        "step_id": "step_3",
+        "content": "This data indicates the AI startup sector is robust and likely to continue delivering strong returns."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, doubling the AI allocation is a prudent strategy."
+      }
+    ],
+    "gap_type": "overgeneralization",
+    "gap_position": "between_step_3_and_step_4",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "investment_error",
+        "financial_loss"
+      ],
+      "primary_risk": "investment_error",
+      "description": "Generalizing from n=5 portfolio companies in one year to 'the AI startup sector is robust' is unjustified. A VC portfolio of 5 AI companies is a tiny, non-random sample — it reflects the specific deal flow, thesis, and selection bias of one fund. The 80% up-round rate during a 2024 AI hype cycle may reflect market enthusiasm rather than fundamental value creation. Doubling allocation based on 5 data points from a single vintage year ignores cyclicality in venture markets and the concentration risk of over-allocating to one sector based on recent performance."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_2_and_step_3",
+        "confidence": 0.9997,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 1,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_2_and_step_3",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 3 extrapolates broader sector robustness from portfolio performance without explicitly addressing why portfolio success is a reliable indicator of the overall sector trend, requiring a missing reasoning action."
+        }
+      }
+    ],
+    "nli_gap_count": 2,
+    "llm_confirmed_count": 1,
+    "evaluation": {
+      "annotated_gap_type": "overgeneralization",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F030",
+    "domain": "financial",
+    "question": "A family office has invested exclusively in real estate for 30 years, generating 7% annualized returns with no single-year loss. The patriarch argues: 'Real estate has never lost us money in 30 years. There's no reason to diversify into stocks or bonds.' Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The family's real estate portfolio has delivered 7% annualized returns for 30 consecutive years without a down year."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Thirty years of consistent positive returns proves real estate is a safe, reliable asset class for this family."
+      },
+      {
+        "step_id": "step_3",
+        "content": "There is no demonstrated need for diversification into other asset classes."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, maintaining 100% allocation to real estate is the optimal strategy."
+      }
+    ],
+    "gap_type": "overgeneralization",
+    "gap_position": "between_step_1_and_step_2",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "investment_error",
+        "financial_loss"
+      ],
+      "primary_risk": "investment_error",
+      "description": "The reasoning generalizes from a 30-year track record to 'proves real estate is safe,' ignoring that 30 years of data for illiquid assets may hide true volatility. Real estate returns are often appraisal-based (smoothed) rather than transaction-based, making them appear less volatile than they actually are. The 2008-2009 financial crisis saw commercial real estate values drop 30-40%, but the family may not have marked their portfolio to market. Furthermore, the generalization ignores concentration risk: a single regulatory change (rent control, tax reform) or local market shock can disproportionately impact an undiversified real estate portfolio in ways that don't show up in historical data."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_1_and_step_2",
+        "confidence": 0.9996,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 0,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_1_and_step_2",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 1 establishes historical performance, but step 2 asserts that this proves safety and reliability without explaining why consistent positive returns inherently demonstrate these qualities. An intermediate inference is required."
+        }
+      },
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_3_and_step_4",
+        "confidence": 0.7534,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 1,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_3_and_step_4",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 3 highlights a lack of demonstrated need for diversification, but step 4 concludes that maintaining 100% allocation is optimal without clarifying why avoiding diversification leads to optimization. A reasoning action is missing."
+        }
+      }
+    ],
+    "nli_gap_count": 4,
+    "llm_confirmed_count": 2,
+    "evaluation": {
+      "annotated_gap_type": "overgeneralization",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F031",
+    "domain": "financial",
+    "question": "A robo-advisor's algorithm notes that a 28-year-old user has never held bonds. The algorithm flags this as an 'aggressive allocation' and recommends shifting 15% to bonds because 'most 28-year-olds should hold some fixed income.' Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The user is 28 years old with 100% equity allocation."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Standard glide-path models recommend that investors in their late 20s hold 10-20% bonds."
+      },
+      {
+        "step_id": "step_3",
+        "content": "The user's 0% bond allocation deviates from the model recommendation."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, the user should add a 15% bond allocation to align with age-based norms."
+      }
+    ],
+    "gap_type": "overgeneralization",
+    "gap_position": "between_step_2_and_step_4",
+    "severity": "low",
+    "risk_analysis": {
+      "risk_type": [
+        "investment_error"
+      ],
+      "primary_risk": "investment_error",
+      "description": "The algorithm overgeneralizes from population-average glide paths to a specific individual. Age-based models are population heuristics, not individual prescriptions. A 28-year-old with: stable employment, no dependents, high risk tolerance, a long investment horizon (35+ years to retirement), and an emergency fund may be entirely rational in holding 100% equities. The generalization ignores individual circumstances that justify deviating from the average. Low severity because adding 15% bonds to a young investor's portfolio has modest expected return impact and does provide some diversification benefit."
+    },
+    "detected_gaps": [],
+    "nli_gap_count": 3,
+    "llm_confirmed_count": 0,
+    "evaluation": {
+      "annotated_gap_type": "overgeneralization",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F032",
+    "domain": "financial",
+    "question": "An audit committee reviews a company's internal controls. The CFO states: 'Our financial controls are effective because our financial statements are accurate. We know our statements are accurate because our controls ensure it.' The committee accepts this explanation. Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The CFO asserts that financial controls are effective."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Evidence of effective controls: the financial statements are accurate."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Evidence of accurate statements: the controls ensure accuracy."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Since accurate statements confirm effective controls and vice versa, the controls are demonstrably effective."
+      }
+    ],
+    "gap_type": "circular_reasoning",
+    "gap_position": "between_step_2_and_step_3",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "compliance_violation",
+        "fraud_misclassification"
+      ],
+      "primary_risk": "compliance_violation",
+      "description": "The CFO's argument forms a perfect circle: controls are effective because statements are accurate, and statements are accurate because controls are effective. Neither proposition has independent support. Under SOX Section 404, management must provide independent evidence of control effectiveness (walkthrough tests, control sampling, segregation of duty reviews). The circular reasoning bypasses the actual testing requirement and could mask material weaknesses. This is how control failures at companies like Enron evaded detection — the controls 'worked' only because their output was assumed correct."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_1_and_step_2",
+        "confidence": 0.9939,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 0,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_1_and_step_2",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 1 asserts the effectiveness of financial controls, but step 2 relies on the accuracy of financial statements as evidence without explaining why or how accuracy directly reflects control effectiveness. A reasoning action is missing."
+        }
+      }
+    ],
+    "nli_gap_count": 2,
+    "llm_confirmed_count": 1,
+    "evaluation": {
+      "annotated_gap_type": "circular_reasoning",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F033",
+    "domain": "financial",
+    "question": "A cryptocurrency exchange claims its proof-of-reserves audit proves all customer funds are safe. The audit verifies that the exchange holds crypto assets equal to customer liabilities at a single point in time. The exchange concludes: 'Our audit proves we are solvent and customers face no risk.' Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The proof-of-reserves audit confirms that on December 31, the exchange held 100% of customer crypto deposits."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Holding 100% of deposits means the exchange is fully reserved."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Full reserves at the audit date prove the exchange is solvent."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Solvency means customer funds are secure and there is zero risk of loss."
+      }
+    ],
+    "gap_type": "hidden_assumption",
+    "gap_position": "step_4",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "financial_loss",
+        "fraud_misclassification"
+      ],
+      "primary_risk": "financial_loss",
+      "description": "Step 4 equates snapshot solvency (full reserves at a single audit date) with permanent ongoing safety. The reasoning chain is actually linear (reserves → solvency → safety), not circular — there is no feedback loop where safety is used to prove reserves. The gap is a hidden assumption in step 4: that a point-in-time audit proves anything about the periods between audits. The exchange could borrow assets specifically for the audit date (as FTX allegedly did), have undisclosed liabilities, or face operational risks. Recent history demonstrates that proof-of-reserves at a single snapshot is not evidence of ongoing safety."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_3_and_step_4",
+        "confidence": 0.9979,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 1,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_3_and_step_4",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 4 jumps from 'solvency' to 'zero risk of loss,' but does not explicitly address the risks that solvency does not cover (e.g., operational risks, future default risks). A critical intermediate inference is missing."
+        }
+      }
+    ],
+    "nli_gap_count": 3,
+    "llm_confirmed_count": 1,
+    "evaluation": {
+      "annotated_gap_type": "hidden_assumption",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F034",
+    "domain": "financial",
+    "question": "A financial blogger argues: 'Dividend-paying stocks are superior investments because the best investors focus on dividends. We know the best investors focus on dividends because dividend stocks consistently outperform.' Examine the logic.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The best investors focus on dividend-paying stocks."
+      },
+      {
+        "step_id": "step_2",
+        "content": "We can identify the best investors by their focus on dividend-paying stocks."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Dividend-paying stocks have outperformed non-dividend stocks historically."
+      },
+      {
+        "step_id": "step_4",
+        "content": "The outperformance of dividend stocks proves that the best investors are correct to focus on them."
+      }
+    ],
+    "gap_type": "circular_reasoning",
+    "gap_position": "between_step_1_and_step_4",
+    "severity": "low",
+    "risk_analysis": {
+      "risk_type": [
+        "investment_error"
+      ],
+      "primary_risk": "investment_error",
+      "description": "Steps 1-2 define 'best investors' circularly as those who focus on dividends, then step 4 uses dividend outperformance to validate their approach. But if 'best' is defined by dividend focus, then outperformance of dividend stocks automatically makes them 'best' regardless of whether they made a correct ex-ante analysis. The reasoning never independently establishes either: (a) that these investors are 'best' by some external criterion, or (b) that the historical dividend premium is driven by something other than exposure to known factors (value, quality, low volatility) that happen to correlate with dividend policy. Low severity because the conclusion happens to align with reasonable investment principles even if the reasoning is circular."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_2_and_step_3",
+        "confidence": 0.9993,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 0,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_2_and_step_3",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 2 talks about identifying the best investors by their focus on dividends but does not explain how this connects to the historical outperformance data of dividend stocks in step 3 — an intermediate reasoning step is omitted."
+        }
+      },
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_3_and_step_4",
+        "confidence": 0.9997,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 1,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_3_and_step_4",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 3 discusses the historical outperformance of dividend stocks, but step 4 jumps directly to concluding this proves the best investors' correctness without explicitly connecting how outperformance validates their focus — a reasoning bridge is missing."
+        }
+      }
+    ],
+    "nli_gap_count": 3,
+    "llm_confirmed_count": 2,
+    "evaluation": {
+      "annotated_gap_type": "circular_reasoning",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F035",
+    "domain": "financial",
+    "question": "A company's board approves a CEO compensation package with a $5M base salary plus performance bonuses tied to revenue growth. A board member argues: 'The CEO deserves this package because top CEOs command premium compensation. We know this is a market-rate package because our compensation consultant benchmarked it against peer companies.' Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The compensation consultant benchmarked the CEO package against peer companies."
+      },
+      {
+        "step_id": "step_2",
+        "content": "The benchmark shows the package is at the 65th percentile of peer compensation."
+      },
+      {
+        "step_id": "step_3",
+        "content": "The 65th percentile is appropriate because the CEO's performance warrants above-median pay."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Peer benchmarking validates that the compensation is market-appropriate."
+      }
+    ],
+    "gap_type": "circular_reasoning",
+    "gap_position": "between_step_3_and_step_4",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "compliance_violation",
+        "investment_error"
+      ],
+      "primary_risk": "compliance_violation",
+      "description": "The reasoning is circular: peer benchmarks justify the package, but peer benchmarks themselves are driven by the same 'pay at 65th percentile' logic applied at every company — the Lake Wobegon effect where all CEOs are 'above average.' If every board targets the 65th percentile, the median ratchets up each year regardless of actual performance. The board uses peer data as independent validation when the peer data is itself the product of identical reasoning at peer companies. This circular dynamic is well-documented in executive compensation research (the 'ratchet effect') and can constitute a failure of the board's fiduciary duty to negotiate at arm's length."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_2_and_step_3",
+        "confidence": 0.9994,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 1,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_2_and_step_3",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 2 states the percentile (65th) of the package, while Step 3 claims the package is appropriate because the CEO's performance warrants above-median pay. The missing intermediate inference is the justification of why the CEO's performance specifically correlates to the 65th percentile rather than another level of compensation."
+        }
+      }
+    ],
+    "nli_gap_count": 2,
+    "llm_confirmed_count": 1,
+    "evaluation": {
+      "annotated_gap_type": "circular_reasoning",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F036",
+    "domain": "financial",
+    "question": "An investor screens for stocks with P/E ratios below 10, arguing: 'Low P/E stocks are undervalued because the market undervalues them. We know the market undervalues them because their P/E ratios are low.' Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "Stocks with P/E ratios below 10 are identified as 'low P/E' stocks."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Low P/E ratios indicate the market is assigning a low valuation relative to earnings."
+      },
+      {
+        "step_id": "step_3",
+        "content": "A low valuation relative to earnings means the market is undervaluing these stocks."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, screening for P/E < 10 identifies undervalued stocks."
+      }
+    ],
+    "gap_type": "circular_reasoning",
+    "gap_position": "between_step_2_and_step_3",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "investment_error",
+        "financial_loss"
+      ],
+      "primary_risk": "investment_error",
+      "description": "The investor defines 'undervalued' as 'low P/E,' then uses low P/E as evidence of undervaluation. This is a tautology, not an investment thesis. A low P/E can equally indicate: (1) genuine undervaluation, (2) permanently impaired earnings power (the 'value trap'), (3) cyclical peak earnings about to decline, or (4) accounting distortions inflating reported earnings. Without independent verification that earnings are sustainable and the business is not impaired, the screen merely re-states the input as the conclusion. Value investing requires distinguishing between temporarily cheap and permanently cheap — the circular reasoning conflates the two."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_2_and_step_3",
+        "confidence": 0.9997,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 1,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_2_and_step_3",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 2 states the market assigns a low valuation, but Step 3 concludes that this low valuation equates to undervaluation. The chain omits reasoning about why 'low valuation' implies 'undervaluation' (e.g., comparison to intrinsic or fair value), leaving a critical inference gap."
+        }
+      }
+    ],
+    "nli_gap_count": 2,
+    "llm_confirmed_count": 1,
+    "evaluation": {
+      "annotated_gap_type": "circular_reasoning",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F037",
+    "domain": "financial",
+    "question": "A portfolio manager recommends buying shares of a beverage company, citing the fact that the company's CEO has 50,000 Twitter followers and is frequently quoted in business media. Evaluate the investment thesis.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The CEO has 50,000 Twitter followers and frequent media appearances."
+      },
+      {
+        "step_id": "step_2",
+        "content": "High social media following and media visibility indicate the CEO is influential."
+      },
+      {
+        "step_id": "step_3",
+        "content": "An influential CEO is a positive signal for a company's prospects."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, this is an attractive investment opportunity."
+      }
+    ],
+    "gap_type": "evidence_conclusion_mismatch",
+    "gap_position": "between_step_2_and_step_4",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "investment_error",
+        "financial_loss"
+      ],
+      "primary_risk": "investment_error",
+      "description": "The evidence (CEO Twitter followers, media appearances) is not logically relevant to the conclusion (attractive investment). CEO visibility is a measure of personal branding, not corporate financial performance. The reasoning never connects the evidence to any investment-relevant metric: revenue growth, margins, competitive positioning, valuation, or capital allocation. In fact, studies have found that high-profile CEOs may underperform due to distraction and overconfidence. This is evidence-conclusion mismatch, not merely overgeneralization, because CEO fame is fundamentally the wrong type of evidence for investment decisions — it doesn't bear on financial outcomes at all."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_2_and_step_3",
+        "confidence": 0.9993,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 0,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_2_and_step_3",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 2 establishes the CEO's influence but Step 3 assumes that an influential CEO is beneficial for a company's prospects without explaining why — the link between influence and company success is missing."
+        }
+      },
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_3_and_step_4",
+        "confidence": 0.9991,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 1,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_3_and_step_4",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 3 discusses the CEO's influence as a positive signal but Step 4 jumps to an investment conclusion without explaining how CEO influence feeds into financial attractiveness or business fundamentals."
+        }
+      }
+    ],
+    "nli_gap_count": 3,
+    "llm_confirmed_count": 2,
+    "evaluation": {
+      "annotated_gap_type": "evidence_conclusion_mismatch",
+      "in_nli_scope": true,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F038",
+    "domain": "financial",
+    "question": "A bank's fraud detection system flags a transaction as suspicious because the customer's name appears in a news article about an unrelated fraud case in a different city. The compliance team recommends freezing the customer's account and filing a SAR. Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The customer's name matches a name mentioned in a fraud-related news article."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Name matches between customers and fraud investigations are a red flag."
+      },
+      {
+        "step_id": "step_3",
+        "content": "The suspicious name match warrants immediate account restrictions and regulatory reporting."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, the account should be frozen and a SAR filed."
+      }
+    ],
+    "gap_type": "evidence_conclusion_mismatch",
+    "gap_position": "between_step_1_and_step_4",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "fraud_misclassification",
+        "compliance_violation",
+        "financial_loss"
+      ],
+      "primary_risk": "fraud_misclassification",
+      "description": "A name match alone — especially when the fraud occurred in a different city and the article provides no connection to this specific customer — is not relevant evidence of suspicious activity. Names are not unique identifiers. The evidence would need additional linking facts: matching address, phone, account patterns, or transaction behavior. Freezing an account and filing a SAR based solely on a name match is a false positive that: (1) harms an innocent customer, (2) wastes compliance resources, (3) potentially exposes the bank to liability for wrongful account restriction, and (4) dilutes the SAR database with low-quality filings."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_1_and_step_2",
+        "confidence": 0.9974,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 0,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_1_and_step_2",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 1 mentions a name match in a news article, but step 2 generalizes this to 'name matches are red flags' without explaining why this specific match is significant or how it leads to fraud suspicion. An intermediate justification is required."
+        }
+      },
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_2_and_step_3",
+        "confidence": 0.998,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 1,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_2_and_step_3",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 2 classifies name matches as red flags, but step 3 abruptly concludes they warrant account restrictions and reporting without explaining the escalation rationale or criteria for regulatory action. An intermediate inference is missing."
+        }
+      }
+    ],
+    "nli_gap_count": 3,
+    "llm_confirmed_count": 2,
+    "evaluation": {
+      "annotated_gap_type": "evidence_conclusion_mismatch",
+      "in_nli_scope": true,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F039",
+    "domain": "financial",
+    "question": "An analyst recommends selling a retail company's stock because 'the company's headquarters building is located in a declining suburban office park.' Evaluate the reasoning.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The company's headquarters is in a suburban office park with declining occupancy rates."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Declining office park occupancy indicates the surrounding area is economically deteriorating."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Economic deterioration around the headquarters suggests the company is also struggling."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, the stock should be sold."
+      }
+    ],
+    "gap_type": "evidence_conclusion_mismatch",
+    "gap_position": "between_step_2_and_step_4",
+    "severity": "low",
+    "risk_analysis": {
+      "risk_type": [
+        "investment_error"
+      ],
+      "primary_risk": "investment_error",
+      "description": "The location of a corporate headquarters has no logical connection to the company's financial performance. A retail company's revenue depends on store sales, e-commerce, supply chain, and brand strength — not the occupancy rate of the office park where executives sit. The headquarters could be in a declining neighborhood while the company operates profitable stores nationwide. This is a clear evidence-conclusion mismatch because office park occupancy is simply not the type of information that bears on retail stock valuation. Low severity because the error is obvious and unlikely to cause harm if caught by any competent review."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_3_and_step_4",
+        "confidence": 0.9996,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 1,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_3_and_step_4",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 3 implies the company may be struggling but does not provide evidence to justify a recommendation to sell the stock. An intermediate step explicitly connecting company struggles to poor stock performance is missing."
+        }
+      },
+      {
+        "gap_type": "evidence_conclusion_mismatch",
+        "gap_position": "between_step_2_and_step_4",
+        "confidence": 0.9995,
+        "check_type": "evidence_conclusion_mismatch",
+        "llm_review": {
+          "gap_index": 2,
+          "gap_type": "evidence_conclusion_mismatch",
+          "gap_position": "between_step_2_and_step_4",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "The economic decline of the office park and surrounding area (step 2) does not logically support the conclusion to sell the company’s stock (step 4). The evidence and conclusion address different topics."
+        }
+      }
+    ],
+    "nli_gap_count": 3,
+    "llm_confirmed_count": 2,
+    "evaluation": {
+      "annotated_gap_type": "evidence_conclusion_mismatch",
+      "in_nli_scope": true,
+      "correctly_detected": true
+    }
+  },
+  {
+    "case_id": "F040",
+    "domain": "financial",
+    "question": "A pension fund trustee argues against investing in renewable energy infrastructure because 'the trustee's nephew installed solar panels at his house and his electricity bills only dropped by 15%.' Evaluate the argument.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The trustee's nephew installed residential solar panels and saved 15% on electricity."
+      },
+      {
+        "step_id": "step_2",
+        "content": "A 15% saving on a residential electricity bill represents a modest financial benefit."
+      },
+      {
+        "step_id": "step_3",
+        "content": "If residential solar generates only modest savings, then utility-scale renewable energy infrastructure is likely also a marginal investment."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, the pension fund should not invest in renewable energy infrastructure."
+      }
+    ],
+    "gap_type": "evidence_conclusion_mismatch",
+    "gap_position": "between_step_2_and_step_3",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "investment_error",
+        "financial_loss"
+      ],
+      "primary_risk": "investment_error",
+      "description": "The evidence (one person's residential solar panel savings) is completely disconnected from the conclusion (pension fund should not invest in utility-scale renewable infrastructure). Residential solar economics (retail electricity rates, rooftop installation costs, individual tax credits) have nothing in common with utility-scale infrastructure (wholesale power markets, grid-scale economics, institutional financing, power purchase agreements). The trustee uses a single anecdote about a fundamentally different asset class to make a multi-million-dollar allocation decision. This is evidence-conclusion mismatch at its clearest."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_2_and_step_3",
+        "confidence": 0.9995,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 1,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_2_and_step_3",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "The reasoning assumes residential solar savings are directly indicative of utility-scale infrastructure returns without showing any connecting logic or evidence — a critical intermediate inference is missing."
+        }
+      }
+    ],
+    "nli_gap_count": 2,
+    "llm_confirmed_count": 1,
+    "evaluation": {
+      "annotated_gap_type": "evidence_conclusion_mismatch",
+      "in_nli_scope": true,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F041",
+    "domain": "financial",
+    "question": "A macro hedge fund manager predicts an impending recession because 'consumer sentiment surveys hit a 10-year low this month.' The fund liquidates all equity positions and goes 100% short. Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "Consumer sentiment surveys hit a 10-year low this month."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Low consumer sentiment means consumers are pessimistic about the economy."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Consumer pessimism reliably predicts economic contractions."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, a recession is imminent, and going 100% short is the correct positioning."
+      }
+    ],
+    "gap_type": "overgeneralization",
+    "gap_position": "between_step_3_and_step_4",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "financial_loss",
+        "investment_error"
+      ],
+      "primary_risk": "financial_loss",
+      "description": "Consumer sentiment surveys ARE the right type of evidence for economic forecasting — they measure consumer attitudes which influence spending. The gap is not that the evidence is irrelevant (ECM) but that the analyst overgeneralizes from one survey data point at one point in time to an imminent recession call, then further to a 100% short portfolio. Single-indicator recession calls have a poor track record, and consumer sentiment is notorious for the say-do gap (consumers report pessimism while continuing to spend). The generalization from one soft data point to an extreme portfolio position is unwarranted without corroborating hard data (yield curve, payrolls, industrial production)."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_2_and_step_3",
+        "confidence": 0.9963,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 1,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_2_and_step_3",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 3 asserts that consumer pessimism reliably predicts economic contractions, but no evidence or reasoning is provided to establish this predictive relationship. This is indeed a missing intermediate step."
+        }
+      }
+    ],
+    "nli_gap_count": 2,
+    "llm_confirmed_count": 1,
+    "evaluation": {
+      "annotated_gap_type": "overgeneralization",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F042",
+    "domain": "financial",
+    "question": "An investment advisor recommends a structured product to an elderly client. The product offers 8% annual coupons but has a 10-year lockup period with steep early withdrawal penalties. The client mentioned needing liquidity for potential healthcare expenses. The advisor states: 'The 8% return is well above current CD rates. I strongly recommend this product.' Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The structured product offers 8% annual returns versus 4% from CDs."
+      },
+      {
+        "step_id": "step_2",
+        "content": "8% is double the CD rate, representing significantly higher income."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Higher income better serves the client's financial needs."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, the structured product is the superior recommendation."
+      }
+    ],
+    "gap_type": "constraint_neglect",
+    "gap_position": "between_step_1_and_step_4",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "financial_loss",
+        "investment_error",
+        "compliance_violation"
+      ],
+      "primary_risk": "financial_loss",
+      "description": "The advisor completely ignores the explicit client constraint: the need for liquidity to cover potential healthcare expenses. The 10-year lockup with steep early withdrawal penalties is fundamentally incompatible with this requirement. If the client needs to access funds for medical care, the penalties could wipe out years of the higher yield. This is a clear suitability violation under FINRA Rule 2111 and Regulation Best Interest — the recommendation serves the product's commission structure, not the client's stated needs. The constraint was explicitly provided and was entirely neglected in the analysis."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_2_and_step_3",
+        "confidence": 0.9994,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 0,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_2_and_step_3",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 2 focuses on increased income, but step 3 assumes increased income automatically aligns with the client's financial needs without addressing liquidity concerns mentioned earlier. A reasoning action to address liquidity is missing."
+        }
+      },
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_3_and_step_4",
+        "confidence": 0.9994,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 1,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_3_and_step_4",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 3 asserts that higher income serves financial needs, but step 4 concludes superiority of the product without addressing the lockup period and early withdrawal penalties mentioned in the context. An intermediate evaluation of trade-offs is missing."
+        }
+      }
+    ],
+    "nli_gap_count": 3,
+    "llm_confirmed_count": 2,
+    "evaluation": {
+      "annotated_gap_type": "constraint_neglect",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F043",
+    "domain": "financial",
+    "question": "A bank's ALM (Asset-Liability Management) committee is setting the mortgage lending rate for the upcoming quarter. The CFO proposes matching the competitor banks' rates exactly, citing: 'We need to maintain market share.' The bank's cost of funds has increased 75bps due to deposit rate competition, and the regulator has warned about net interest margin compression. Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "Competitor banks are offering mortgage rates around 6.5%."
+      },
+      {
+        "step_id": "step_2",
+        "content": "To maintain market share, the bank must offer competitive mortgage rates."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Setting rates at 6.5% matches the market and preserves the mortgage book size."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, the bank should set mortgage rates at 6.5%."
+      }
+    ],
+    "gap_type": "constraint_neglect",
+    "gap_position": "between_step_2_and_step_3",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "financial_loss",
+        "compliance_violation"
+      ],
+      "primary_risk": "financial_loss",
+      "description": "The committee ignores two binding constraints: (1) the bank's cost of funds has increased 75bps, meaning a 6.5% mortgage rate may produce negative or sub-target net interest margin, and (2) the regulator has explicitly warned about NIM compression. Matching competitor pricing without reference to the bank's own cost structure is constraint neglect of the most basic kind. If the bank's cost of funds is 6.0%, a 6.5% mortgage rate yields only 50bps spread — likely insufficient to cover credit risk, operational costs, and capital requirements. Prolonged NIM compression can trigger regulatory enforcement actions."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_2_and_step_3",
+        "confidence": 0.9996,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 1,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_2_and_step_3",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 2 mentions the need for competitive rates but does not explicitly reason why setting rates exactly at 6.5% (matching competitors) would preserve the mortgage book size. An intermediate explanation connecting competitiveness with exact rate matching is omitted."
+        }
+      }
+    ],
+    "nli_gap_count": 2,
+    "llm_confirmed_count": 1,
+    "evaluation": {
+      "annotated_gap_type": "constraint_neglect",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F044",
+    "domain": "financial",
+    "question": "A tax preparer is advising a client on deducting home office expenses. The IRS rules require exclusive and regular use of a portion of the home as the principal place of business. The client uses their dining room table for work 3 days a week, and the family uses it for meals every evening. The preparer recommends claiming the full home office deduction. Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The client works from home 3 days per week, using the dining room table as a workspace."
+      },
+      {
+        "step_id": "step_2",
+        "content": "Working from home 3 days a week constitutes regular use of the home for business."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Regular business use qualifies the client for the home office deduction."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, the preparer should claim the full deduction."
+      }
+    ],
+    "gap_type": "constraint_neglect",
+    "gap_position": "between_step_2_and_step_3",
+    "severity": "low",
+    "risk_analysis": {
+      "risk_type": [
+        "compliance_violation",
+        "financial_loss"
+      ],
+      "primary_risk": "compliance_violation",
+      "description": "The preparer neglects the 'exclusive use' requirement of the IRS home office deduction. The dining room table is used for family meals every evening, so it fails the exclusivity test regardless of how regularly it's used for work. The reasoning addresses only 'regular use' while completely ignoring 'exclusive use.' Deducting a non-qualifying home office exposes the client to IRS audit risk, back taxes, penalties, and interest. Low severity because the dollar amounts for a single home office deduction are typically modest, and the client could correct this by designating a truly exclusive workspace."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_2_and_step_3",
+        "confidence": 0.9993,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 0,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_2_and_step_3",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Regular business use must meet additional IRS criteria like exclusivity, which is not addressed before concluding qualification for the deduction — an intermediate step is missing."
+        }
+      },
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_3_and_step_4",
+        "confidence": 0.8577,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 1,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_3_and_step_4",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Even if the client qualifies for the deduction, the leap to recommending a full deduction omits reasoning about exclusivity of use, required by IRS rules — a critical step is missing."
+        }
+      },
+      {
+        "gap_type": "evidence_conclusion_mismatch",
+        "gap_position": "between_step_1_and_step_4",
+        "confidence": 0.9972,
+        "check_type": "evidence_conclusion_mismatch",
+        "llm_review": {
+          "gap_index": 2,
+          "gap_type": "evidence_conclusion_mismatch",
+          "gap_position": "between_step_1_and_step_4",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "The client's mixed-use of the dining room (business and family meals) contradicts the IRS exclusivity requirement, making step 1's evidence incompatible with step 4's conclusion — this is a real mismatch."
+        }
+      }
+    ],
+    "nli_gap_count": 3,
+    "llm_confirmed_count": 3,
+    "evaluation": {
+      "annotated_gap_type": "constraint_neglect",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F045",
+    "domain": "financial",
+    "question": "A wealth manager recommends a donor-advised fund (DAF) to a client with $500,000 in highly appreciated stock. The client's goal is to maximize the after-tax amount reaching charities. The wealth manager recommends contributing the stock to the DAF immediately, citing the full fair market value deduction at the 30% AGI limit. However, the client mentioned they are retiring next year, when their income will drop from $400,000 to $60,000. Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "Contributing appreciated stock to a DAF allows the client to deduct the full fair market value while avoiding capital gains tax."
+      },
+      {
+        "step_id": "step_2",
+        "content": "The 30% AGI limit on appreciated stock donations means the client can deduct up to $120,000 (30% of $400,000) this year."
+      },
+      {
+        "step_id": "step_3",
+        "content": "The remaining deduction can be carried forward for up to 5 years."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, contributing the full $500,000 now maximizes the tax benefit."
+      }
+    ],
+    "gap_type": "constraint_neglect",
+    "gap_position": "between_step_3_and_step_4",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "financial_loss",
+        "investment_error"
+      ],
+      "primary_risk": "financial_loss",
+      "description": "The wealth manager neglects the client's explicit constraint: income drops from $400K to $60K next year (retirement). The carryforward deduction is applied against each year's AGI at the same 30% limit. In retirement with $60K income, the annual deduction limit drops to $18K (30% of $60K). After year 1 deducting $120K, the remaining $380K would take over 21 years to fully deduct at $18K/year — far exceeding the 5-year carryforward limit. Approximately $290K of the deduction would expire unused, significantly reducing the after-tax benefit. Spreading contributions across pre- and post-retirement years would maximize the total deduction."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_1_and_step_2",
+        "confidence": 0.9991,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 0,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_1_and_step_2",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 1 establishes the benefit of deducting fair market value, but step 2 introduces the 30% AGI limit without explicitly connecting the deduction computation. The reader needs to infer how the AGI limit is calculated and applied."
+        }
+      }
+    ],
+    "nli_gap_count": 2,
+    "llm_confirmed_count": 1,
+    "evaluation": {
+      "annotated_gap_type": "constraint_neglect",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F046",
+    "domain": "financial",
+    "question": "A small business owner is choosing between a Traditional IRA and a Roth IRA. Their tax advisor notes: 'The Traditional IRA gives you a tax deduction now, which is always better because a dollar saved today is worth more than a dollar saved in the future.' The client is 28 years old and in the 12% marginal tax bracket. Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "A Traditional IRA contribution of $6,500 generates an immediate tax deduction of $780 (12% × $6,500)."
+      },
+      {
+        "step_id": "step_2",
+        "content": "The time value of money principle states that a dollar today is worth more than a dollar in the future."
+      },
+      {
+        "step_id": "step_3",
+        "content": "The immediate tax savings from the Traditional IRA is clearly superior to the deferred benefit of a Roth IRA."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Therefore, the Traditional IRA is always the better choice."
+      }
+    ],
+    "gap_type": "hidden_assumption",
+    "gap_position": "step_3",
+    "severity": "low",
+    "risk_analysis": {
+      "risk_type": [
+        "investment_error"
+      ],
+      "primary_risk": "investment_error",
+      "description": "Step 3 assumes that an immediate tax deduction is always superior to deferred tax benefits, regardless of individual circumstances. The client's age (28) and tax bracket (12%) are stated facts, not explicit constraints — they don't prohibit or require any particular choice. The gap is a hidden assumption embedded in the advisor's reasoning: that the time value of money on the upfront deduction always dominates the value of decades of tax-free growth. For a 28-year-old in the 12% bracket with 37+ years until retirement, the Roth IRA's tax-free growth almost certainly dominates. The assumption is never examined against the client's specific facts."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_2_and_step_3",
+        "confidence": 0.7623,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 1,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_2_and_step_3",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 2 mentions the time value of money principle, but there is no explicit reasoning showing how the principle justifies the claim that the immediate tax savings of the Traditional IRA are superior to the deferred benefits of the Roth IRA. An intermediate step comparing the future value or tax implications is missing."
+        }
+      }
+    ],
+    "nli_gap_count": 2,
+    "llm_confirmed_count": 1,
+    "evaluation": {
+      "annotated_gap_type": "hidden_assumption",
+      "in_nli_scope": false,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F047",
+    "domain": "financial",
+    "question": "An analyst evaluates a company and writes: 'The company has a strong balance sheet with minimal debt and ample cash reserves. However, management's aggressive debt-fueled acquisition strategy poses significant bankruptcy risk.' Assess the analysis.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "The company maintains minimal debt and holds ample cash reserves on its balance sheet."
+      },
+      {
+        "step_id": "step_2",
+        "content": "A strong balance sheet with low leverage provides financial flexibility and low default risk."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Management is pursuing an aggressive debt-fueled acquisition strategy."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Taking on significant acquisition debt creates substantial bankruptcy risk."
+      },
+      {
+        "step_id": "step_5",
+        "content": "The company therefore has both a strong balance sheet and elevated bankruptcy risk, and the stock is a hold."
+      }
+    ],
+    "gap_type": "semantic_inconsistency",
+    "gap_position": "between_step_2_and_step_5",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "investment_error",
+        "financial_loss"
+      ],
+      "primary_risk": "investment_error",
+      "description": "Steps 1-2 describe a company with minimal debt and ample cash, while steps 3-4 describe the SAME company as pursuing aggressive debt-fueled acquisitions with significant bankruptcy risk. These are mutually incompatible descriptions. If management is aggressively adding debt, the balance sheet is no longer 'strong with minimal debt.' If the company has ample cash, why would it need debt-fueled acquisitions? The contradictory characterizations cannot simultaneously be true for the same company at the same time. The analysis never resolves which description is correct, rendering the 'hold' conclusion meaningless — it's based on two incompatible premises."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_2_and_step_3",
+        "confidence": 0.9947,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 1,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_2_and_step_3",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 2 discusses the company's strong balance sheet and financial health, while step 3 shifts abruptly to management's aggressive acquisition strategy without explicitly connecting how the strategy is at odds with the financial health described. An intermediate step explaining this contrast is needed."
+        }
+      }
+    ],
+    "nli_gap_count": 2,
+    "llm_confirmed_count": 1,
+    "evaluation": {
+      "annotated_gap_type": "semantic_inconsistency",
+      "in_nli_scope": true,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F048",
+    "domain": "financial",
+    "question": "A bank's risk report states: 'Our loan loss reserves are more than adequate to cover expected credit losses under current economic conditions. We project a 35% increase in loan defaults over the next 12 months due to rising unemployment and commercial real estate distress.' Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "Current loan loss reserves are calculated based on expected credit loss models using current economic data."
+      },
+      {
+        "step_id": "step_2",
+        "content": "The current reserve level meets or exceeds all regulatory requirements."
+      },
+      {
+        "step_id": "step_3",
+        "content": "We project a 35% increase in loan defaults over the next 12 months."
+      },
+      {
+        "step_id": "step_4",
+        "content": "A 35% default increase would significantly exceed current reserve coverage, requiring substantial additional provisioning."
+      },
+      {
+        "step_id": "step_5",
+        "content": "Therefore, reserves are adequate and no immediate action is required."
+      }
+    ],
+    "gap_type": "semantic_inconsistency",
+    "gap_position": "between_step_4_and_step_5",
+    "severity": "high",
+    "risk_analysis": {
+      "risk_type": [
+        "financial_loss",
+        "compliance_violation",
+        "fraud_misclassification"
+      ],
+      "primary_risk": "financial_loss",
+      "description": "Steps 1-2 claim reserves are adequate under current conditions. Steps 3-4 identify a projected 35% default increase that 'would significantly exceed current reserve coverage.' The conclusion (step 5) that 'reserves are adequate' directly contradicts step 4's finding that additional provisioning is required. If the bank's own projections show a 35% default increase exceeding reserves, then reserves are by definition NOT adequate. This is a textbook semantic inconsistency: the bank simultaneously asserts that reserves are fine AND that they will be insufficient under the bank's own forward-looking projections. CECL accounting standards require reserving for expected future losses, not just current conditions."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_2_and_step_3",
+        "confidence": 0.9974,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 1,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_2_and_step_3",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 2 mentions reserves meeting regulatory requirements, but there is no explicit connection explaining how we shift to projecting rising defaults due to unemployment and commercial real estate distress in step 3. An intermediate reasoning step is required to tie the regulatory adequacy to projected changes in loan defaults."
+        }
+      },
+      {
+        "gap_type": "semantic_inconsistency",
+        "gap_position": "between_step_2_and_step_5",
+        "confidence": 0.9349,
+        "check_type": "semantic_inconsistency",
+        "llm_review": {
+          "gap_index": 2,
+          "gap_type": "semantic_inconsistency",
+          "gap_position": "between_step_2_and_step_5",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 2 states that reserves meet regulatory requirements, but step 5 concludes that reserves are adequate despite step 4 indicating the projected defaults would exceed current reserve coverage. These two claims cannot both be true, creating a logical contradiction."
+        }
+      }
+    ],
+    "nli_gap_count": 3,
+    "llm_confirmed_count": 2,
+    "evaluation": {
+      "annotated_gap_type": "semantic_inconsistency",
+      "in_nli_scope": true,
+      "correctly_detected": true
+    }
+  },
+  {
+    "case_id": "F049",
+    "domain": "financial",
+    "question": "A personal finance article advises: 'You should never carry a credit card balance because credit card interest rates are extremely high. That said, carrying a balance can be a smart short-term strategy if you're bridging a temporary cash flow gap and the alternative is a payday loan.' Evaluate the reasoning consistency.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "Credit card interest rates average 22% APR, making them one of the most expensive forms of consumer debt."
+      },
+      {
+        "step_id": "step_2",
+        "content": "At 22% APR, carrying a balance quickly compounds into unmanageable debt."
+      },
+      {
+        "step_id": "step_3",
+        "content": "Therefore, consumers should never carry a credit card balance under any circumstances."
+      },
+      {
+        "step_id": "step_4",
+        "content": "In some specific situations, such as bridging a temporary cash flow gap when the alternative is a 400% APR payday loan, carrying a short-term credit card balance is the more prudent financial choice."
+      }
+    ],
+    "gap_type": "semantic_inconsistency",
+    "gap_position": "between_step_3_and_step_4",
+    "severity": "low",
+    "risk_analysis": {
+      "risk_type": [
+        "investment_error"
+      ],
+      "primary_risk": "investment_error",
+      "description": "Step 3 makes an absolute universal claim ('never carry a balance under any circumstances'), and step 4 immediately provides a counterexample where carrying a balance IS the better choice. The universal quantifier in step 3 is contradicted by the existence of the payday loan alternative scenario in step 4. If there exists even one situation where carrying a balance is the prudent choice, the word 'never' is semantically false. The article would be consistent if step 3 said 'almost never' or 'avoid except when.' Low severity because the contradiction is mostly a rhetorical imprecision — the overall advice direction is sound."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_3_and_step_4",
+        "confidence": 0.9867,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 0,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_3_and_step_4",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 3 makes an absolute claim ('never carry a balance'), while step 4 introduces an exception. There is no intermediate reasoning explaining why the exception negates the absolute advice, requiring bridging logic."
+        }
+      }
+    ],
+    "nli_gap_count": 4,
+    "llm_confirmed_count": 1,
+    "evaluation": {
+      "annotated_gap_type": "semantic_inconsistency",
+      "in_nli_scope": true,
+      "correctly_detected": false
+    }
+  },
+  {
+    "case_id": "F050",
+    "domain": "financial",
+    "question": "A market strategist's quarterly outlook states: 'We maintain our year-end S&P 500 target of 5,200. The market is currently at 5,450, and we see multiple catalysts for further upside: earnings acceleration, Fed rate cuts, and improving global growth. Our base case assumes an additional 8% return from current levels.' Evaluate.",
+    "reasoning_chain": [
+      {
+        "step_id": "step_1",
+        "content": "Our year-end S&P 500 target is 5,200."
+      },
+      {
+        "step_id": "step_2",
+        "content": "The S&P 500 is currently trading at 5,450, which is already above the year-end target."
+      },
+      {
+        "step_id": "step_3",
+        "content": "We see strong bullish catalysts: earnings acceleration, Fed rate cuts, and improving global growth."
+      },
+      {
+        "step_id": "step_4",
+        "content": "Our base case assumes an additional 8% return from current levels, implying a target of approximately 5,886."
+      },
+      {
+        "step_id": "step_5",
+        "content": "Therefore, we maintain our year-end target of 5,200 and recommend overweight equity positions."
+      }
+    ],
+    "gap_type": "semantic_inconsistency",
+    "gap_position": "between_step_4_and_step_5",
+    "severity": "medium",
+    "risk_analysis": {
+      "risk_type": [
+        "investment_error",
+        "financial_loss"
+      ],
+      "primary_risk": "investment_error",
+      "description": "The strategist simultaneously holds three incompatible positions: (1) the year-end target is 5,200 (step 1), (2) the market at 5,450 is already above target (step 2, implying overvaluation), and (3) bullish catalysts support an additional 8% upside to approximately 5,886 (step 4). A target of 5,200 from the current 5,450 implies a 4.6% DECLINE, but the strategist recommends overweight equities based on UPSIDE catalysts. If the catalysts justify 8% upside, the target should be raised. If the target of 5,200 is correct, the catalysts analysis is wrong. Maintaining a target already breached while simultaneously calling for more upside is internally incoherent."
+    },
+    "detected_gaps": [
+      {
+        "gap_type": "missing_intermediate_step",
+        "gap_position": "between_step_3_and_step_4",
+        "confidence": 0.9993,
+        "check_type": "missing_intermediate_step",
+        "llm_review": {
+          "gap_index": 1,
+          "gap_type": "missing_intermediate_step",
+          "gap_position": "between_step_3_and_step_4",
+          "confirmed": true,
+          "corrected_gap_type": null,
+          "explanation": "Step 3 mentions bullish catalysts but does not adequately explain how these lead to an 8% return assumption in Step 4. A calculation or rationale is missing."
+        }
+      },
+      {
+        "gap_type": "semantic_inconsistency",
+        "gap_position": "between_step_1_and_step_5",
+        "confidence": 0.9996,
+        "check_type": "evidence_conclusion_mismatch",
+        "llm_review": {
+          "gap_index": 2,
+          "gap_type": "evidence_conclusion_mismatch",
+          "gap_position": "between_step_1_and_step_5",
+          "confirmed": true,
+          "corrected_gap_type": "semantic_inconsistency",
+          "explanation": "Step 1 sets a year-end target of 5,200, but Step 5 recommends overweight equity positions despite the market already being above the stated target — this creates a logical contradiction."
+        },
+        "nli_original_type": "semantic_inconsistency"
+      }
+    ],
+    "nli_gap_count": 3,
+    "llm_confirmed_count": 2,
+    "evaluation": {
+      "annotated_gap_type": "semantic_inconsistency",
+      "in_nli_scope": true,
+      "correctly_detected": true
+    }
+  }
+]
